@@ -1,0 +1,3152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Escola de Gerentes de Hotelaria — A única formação que transforma profissionais de hotel em líderes que sustentam padrão. Vagas limitadas a 15 por turma.">
+<meta name="theme-color" content="#08111F">
+<title>Escola de Gerentes de Hotelaria — Formação para Líderes que Sustentam Padrão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================================
+   DESIGN TOKENS — Herdados do Design System
+   ===================================================================== */
+:root{
+  --bg-deep:#08111F; --bg-base:#0D1726; --bg-surface:#101828; --bg-elevated:#131F33;
+  --text-primary:#FFFFFF; --text-secondary:#B6C2D9; --text-muted:#7A8AA8; --text-disabled:#26334B;
+  --border-subtle:rgba(74,188,239,.08); --border-default:rgba(74,188,239,.15); --border-strong:rgba(74,188,239,.35);
+  --accent-cyan:#4ABCEF; --accent-blue:#2D8EFF; --accent-deep:#262543; --accent-soft:rgba(74,188,239,.12);
+  --success:#34D399; --warning:#FBBF24; --danger:#F87171;
+  --gradient-cta:linear-gradient(135deg,#4ABCEF 0%,#2D8EFF 100%);
+  --gradient-text:linear-gradient(135deg,#4ABCEF 0%,#2D8EFF 100%);
+  --gradient-hero:radial-gradient(ellipse at top,rgba(74,188,239,.15) 0%,transparent 60%);
+  --gradient-deep:linear-gradient(180deg,#08111F 0%,#0D1726 100%);
+  --font-display:'Bricolage Grotesque',sans-serif;
+  --font-body:'Plus Jakarta Sans',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --fs-xs:.75rem; --fs-sm:.875rem; --fs-base:1rem; --fs-md:1.125rem;
+  --fs-lg:1.375rem; --fs-xl:1.75rem; --fs-2xl:2.25rem; --fs-3xl:3rem; --fs-4xl:3.75rem; --fs-5xl:4.75rem;
+  --fw-regular:400; --fw-medium:500; --fw-semi:600; --fw-bold:700; --fw-black:800;
+  --lh-tight:1.1; --lh-snug:1.25; --lh-normal:1.5; --lh-relaxed:1.65;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px;
+  --space-6:28px; --space-7:36px; --space-8:48px; --space-9:64px; --space-10:80px;
+  --radius-xs:4px; --radius-sm:8px; --radius-md:12px; --radius-lg:16px;
+  --radius-xl:24px; --radius-2xl:32px; --radius-full:9999px;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.2); --shadow-md:0 8px 24px rgba(0,0,0,.3);
+  --shadow-lg:0 16px 48px rgba(0,0,0,.45); --shadow-xl:0 24px 64px rgba(0,0,0,.55);
+  --glow-cyan-sm:0 0 20px rgba(74,188,239,.25);
+  --glow-cyan-md:0 0 40px rgba(74,188,239,.35);
+  --glow-cyan-lg:0 0 60px rgba(74,188,239,.45);
+  --glow-cta:0 8px 32px rgba(45,142,255,.4),0 0 24px rgba(74,188,239,.25);
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-snap:cubic-bezier(.65,0,.35,1);
+  --duration:280ms;
+  --container:1200px; --container-narrow:880px;
+}
+
+/* =====================================================================
+   RESET & BASE
+   ===================================================================== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-body);font-size:var(--fs-base);line-height:var(--lh-normal);
+  color:var(--text-primary);background:var(--bg-deep);overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%,rgba(74,188,239,.08),transparent),
+    radial-gradient(ellipse 60% 40% at 100% 100%,rgba(45,142,255,.05),transparent);
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.35;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .74 0 0 0 0 .94 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+main,header,footer{position:relative;z-index:2}
+img,svg{display:block;max-width:100%;height:auto}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--accent-cyan);outline-offset:3px;border-radius:var(--radius-sm)}
+
+/* =====================================================================
+   TIPOGRAFIA
+   ===================================================================== */
+h1,h2,h3,h4,h5{
+  font-family:var(--font-display);font-weight:var(--fw-semi);
+  line-height:var(--lh-tight);letter-spacing:-.02em;color:var(--text-primary);
+}
+h1{font-size:clamp(2.25rem,5.5vw,var(--fs-4xl));letter-spacing:-.035em;font-weight:var(--fw-bold)}
+h2{font-size:clamp(1.875rem,4.2vw,var(--fs-3xl));letter-spacing:-.03em}
+h3{font-size:clamp(1.5rem,3.2vw,var(--fs-2xl))}
+h4{font-size:clamp(1.25rem,2.4vw,var(--fs-xl))}
+h5{font-size:var(--fs-lg)}
+p{color:var(--text-secondary);line-height:var(--lh-relaxed)}
+.gradient-text{
+  background:var(--gradient-text);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+
+/* =====================================================================
+   LAYOUT BASE
+   ===================================================================== */
+.container{max-width:var(--container);margin:0 auto;padding:0 var(--space-5)}
+.container-narrow{max-width:var(--container-narrow);margin:0 auto;padding:0 var(--space-5)}
+section{padding:var(--space-8) 0;position:relative}
+.section-head{margin-bottom:var(--space-6)}
+.section-head.center{text-align:center}
+.section-head.center .section-description{margin-left:auto;margin-right:auto}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:var(--space-2);
+  font-family:var(--font-mono);font-size:var(--fs-xs);font-weight:var(--fw-medium);
+  text-transform:uppercase;letter-spacing:.15em;color:var(--accent-cyan);
+  padding:var(--space-2) var(--space-3);background:var(--accent-soft);
+  border:1px solid var(--border-default);border-radius:var(--radius-full);
+  margin-bottom:var(--space-4);
+}
+.eyebrow::before{
+  content:'';width:6px;height:6px;background:var(--accent-cyan);
+  border-radius:50%;box-shadow:0 0 8px var(--accent-cyan);
+  animation:pulseDot 2.4s ease-in-out infinite;
+}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.3)}}
+
+.section-description{
+  max-width:640px;color:var(--text-muted);
+  font-size:var(--fs-md);margin-top:var(--space-2);
+}
+.section-head h2{margin-bottom:0}
+.section-head.center{margin-bottom:var(--space-6)}
+
+/* =====================================================================
+   LOGO ORIGINAL (Sintropia · IDV Fábio)
+   ===================================================================== */
+.brand-logo{
+  width:clamp(180px,24vw,260px);height:auto;
+  display:block;
+}
+.hero-logo{
+  margin:0 0 var(--space-5);
+  display:inline-block;
+}
+.footer-logo{
+  width:clamp(160px,20vw,220px);height:auto;display:block;
+}
+
+/* =====================================================================
+   MARQUEE / TICKER — Faixa horizontal contínua
+   ===================================================================== */
+.marquee{
+  width:100vw;
+  margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);
+  overflow:hidden;
+  background:linear-gradient(90deg,rgba(13,23,38,.6) 0%,rgba(19,31,51,.85) 50%,rgba(13,23,38,.6) 100%);
+  border-top:1px solid var(--border-subtle);
+  border-bottom:1px solid var(--border-subtle);
+  padding:var(--space-3) 0;
+  position:relative;
+}
+.marquee::before,
+.marquee::after{
+  content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none;
+}
+.marquee::before{left:0;background:linear-gradient(90deg,var(--bg-deep) 0%,transparent 100%)}
+.marquee::after{right:0;background:linear-gradient(270deg,var(--bg-deep) 0%,transparent 100%)}
+.marquee-track{
+  display:flex;width:max-content;
+  animation:marqueeScroll 48s linear infinite;
+  will-change:transform;
+}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-item{
+  display:inline-flex;align-items:center;gap:var(--space-3);
+  padding:0 var(--space-6);
+  font-family:var(--font-mono);font-size:var(--fs-xs);
+  color:var(--text-secondary);text-transform:uppercase;letter-spacing:.16em;
+  white-space:nowrap;flex-shrink:0;
+}
+.marquee-item svg{color:var(--accent-cyan);flex-shrink:0}
+.marquee-sep{
+  color:var(--accent-cyan);opacity:.5;font-size:.6875rem;flex-shrink:0;
+}
+.marquee-item.accent{color:var(--accent-cyan)}
+@keyframes marqueeScroll{
+  from{transform:translate3d(-50%,0,0)}
+  to{transform:translate3d(0,0,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track{animation:none;transform:translate3d(-25%,0,0)}
+}
+
+/* =====================================================================
+   BOTÕES
+   ===================================================================== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);
+  font-family:var(--font-body);font-weight:var(--fw-semi);font-size:var(--fs-base);line-height:1;
+  border-radius:var(--radius-md);cursor:pointer;text-decoration:none;white-space:nowrap;
+  transition:all var(--duration) var(--ease-out);position:relative;overflow:hidden;
+  letter-spacing:-.01em;min-height:44px;padding:var(--space-4) var(--space-5);
+}
+.btn-sm{padding:var(--space-3) var(--space-4);font-size:var(--fs-sm);min-height:40px}
+.btn-lg{padding:var(--space-5) var(--space-6);font-size:var(--fs-md);min-height:52px}
+.btn-xl{padding:var(--space-5) var(--space-7);font-size:var(--fs-md);font-weight:var(--fw-bold);min-height:56px}
+.btn-primary{background:var(--gradient-cta);color:#fff;box-shadow:var(--glow-cta)}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.25) 0%,transparent 50%);
+  opacity:0;transition:opacity var(--duration) var(--ease-out);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(45,142,255,.6),0 0 32px rgba(74,188,239,.45)}
+.btn-primary:hover::after{opacity:1}
+.btn-primary:active{transform:translateY(0)}
+.btn-secondary{background:transparent;color:var(--accent-cyan);border:1px solid var(--border-strong)}
+.btn-secondary:hover{background:var(--accent-soft);border-color:var(--accent-cyan);box-shadow:var(--glow-cyan-sm)}
+.btn-ghost{background:transparent;color:var(--text-secondary)}
+.btn-ghost:hover{color:var(--accent-cyan);background:var(--accent-soft)}
+.btn .arrow{transition:transform var(--duration) var(--ease-out)}
+.btn:hover .arrow{transform:translateX(4px)}
+.btn-block{display:flex;width:100%}
+
+/* =====================================================================
+   HERO
+   ===================================================================== */
+.hero{
+  position:relative;overflow:hidden;
+  background:var(--bg-deep);
+  min-height:clamp(560px,82vh,820px);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;overflow:hidden;
+}
+.hero-bg img{
+  width:100%;height:100%;object-fit:cover;
+  object-position:center right;display:block;
+  animation:heroBreathe 24s ease-in-out infinite alternate;
+}
+@keyframes heroBreathe{
+  from{transform:scale(1.02) translate3d(0,0,0)}
+  to{transform:scale(1.06) translate3d(-1%,-.5%,0)}
+}
+@media(prefers-reduced-motion:reduce){.hero-bg img{animation:none}}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(8,17,31,.94) 0%,rgba(8,17,31,.78) 35%,rgba(8,17,31,.35) 65%,rgba(8,17,31,.08) 100%),
+    linear-gradient(180deg,rgba(8,17,31,.55) 0%,transparent 25%,transparent 70%,rgba(8,17,31,.6) 100%);
+}
+.hero .container{
+  position:relative;z-index:2;width:100%;
+  padding-top:var(--space-8);padding-bottom:var(--space-8);
+  flex:1;display:flex;align-items:center;
+}
+.hero-content{
+  width:100%;max-width:640px;
+}
+.hero-eyebrow{margin-bottom:var(--space-4)}
+.hero h1{margin-bottom:var(--space-4);max-width:600px}
+.hero h1 .line-break{display:block}
+.hero-sub{
+  font-size:clamp(1.0625rem,1.6vw,var(--fs-md));
+  color:var(--text-secondary);max-width:540px;margin-bottom:var(--space-5);
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+
+/* Mobile: gradiente vertical + conteúdo alinhado ao final do hero (área escura do scrim) */
+@media(max-width:880px){
+  .hero-bg::after{
+    background:linear-gradient(180deg,rgba(8,17,31,.5) 0%,rgba(8,17,31,.2) 30%,rgba(8,17,31,.7) 65%,rgba(8,17,31,.96) 100%);
+  }
+  .hero-bg img{object-position:55% center}
+  .hero .container{align-items:flex-end;padding-top:var(--space-9);padding-bottom:var(--space-6)}
+  .hero-content{max-width:none}
+  .hero h1,.hero-sub{max-width:none}
+}
+@media(max-width:560px){
+  .hero{min-height:clamp(620px,88vh,760px)}
+}
+
+/* =====================================================================
+   FOTOS REAIS — Fábio Cardoso (portrait + spots)
+   ===================================================================== */
+
+/* Authority: foto circular do Fábio (substitui monograma) — maior e sem glow */
+.portrait-photo{
+  width:clamp(220px,32vw,280px);
+  aspect-ratio:1;border-radius:50%;
+  margin:0;overflow:hidden;
+  border:2px solid var(--border-default);
+  position:relative;flex-shrink:0;
+}
+.portrait-photo::before{
+  content:'';position:absolute;inset:-14px;border-radius:50%;
+  border:1px dashed rgba(74,188,239,.4);pointer-events:none;
+  animation:rotateRing 28s linear infinite;
+}
+.portrait-photo img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+
+/* For Whom: foto lateral */
+.for-whom-layout{
+  display:grid;grid-template-columns:1fr;gap:var(--space-5);align-items:stretch;
+}
+@media(min-width:880px){
+  .for-whom-layout{grid-template-columns:.7fr 1.3fr;gap:var(--space-5)}
+}
+.for-whom-photo{
+  position:relative;border-radius:var(--radius-2xl);overflow:hidden;
+  border:1px solid var(--border-subtle);
+  aspect-ratio:.85;min-height:280px;
+}
+.for-whom-photo img{
+  width:100%;height:100%;object-fit:cover;object-position:center top;display:block;
+}
+.for-whom-photo::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 50%,rgba(8,17,31,.85) 100%);
+}
+.for-whom-quote{
+  position:absolute;bottom:0;left:0;right:0;z-index:2;
+  padding:var(--space-5);
+}
+.for-whom-quote-label{
+  font-family:var(--font-mono);font-size:.6875rem;color:var(--accent-cyan);
+  text-transform:uppercase;letter-spacing:.18em;margin-bottom:var(--space-2);display:block;
+}
+.for-whom-quote p{
+  font-family:var(--font-display);font-size:var(--fs-md);font-weight:var(--fw-semi);
+  color:var(--text-primary);line-height:1.3;margin:0;
+}
+@media(max-width:560px){
+  .for-whom-photo{aspect-ratio:1.4;min-height:auto}
+}
+
+/* Pricing: pill com Fábio acima do headline */
+.pricing-fabio{
+  display:inline-flex;align-items:center;gap:var(--space-3);
+  padding:var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  background:var(--bg-elevated);border:1px solid var(--border-default);
+  border-radius:var(--radius-full);margin:0 auto var(--space-4);
+}
+.pricing-fabio img{
+  width:36px;height:36px;border-radius:50%;
+  object-fit:cover;border:2px solid var(--accent-cyan);flex-shrink:0;
+}
+.pricing-fabio-text{text-align:left;line-height:1.1}
+.pricing-fabio-text strong{
+  display:block;font-size:.8125rem;color:var(--text-primary);font-weight:var(--fw-semi);
+}
+.pricing-fabio-text small{
+  display:block;font-size:.6875rem;color:var(--text-muted);
+  font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.08em;margin-top:2px;
+}
+
+/* Final CTA: foto + texto lado a lado */
+.final-cta-layout{
+  display:grid;grid-template-columns:1fr;gap:var(--space-5);align-items:center;
+  position:relative;z-index:1;
+}
+@media(min-width:880px){
+  .final-cta-layout{grid-template-columns:.85fr 1.15fr;gap:var(--space-7);text-align:left}
+  .final-cta-layout .final-cta-text{text-align:left}
+  .final-cta-layout .final-cta-actions{justify-content:flex-start!important}
+}
+.final-cta-photo{
+  position:relative;aspect-ratio:.9;max-width:420px;margin:0 auto;
+  border-radius:var(--radius-2xl);overflow:hidden;
+  border:1px solid var(--border-subtle);
+}
+.final-cta-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.final-cta-photo::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 60%,rgba(8,17,31,.4) 100%);
+}
+@media(max-width:560px){
+  .final-cta-photo{max-width:280px}
+}
+.sintropia-visual::before{
+  content:'';position:absolute;inset:8%;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,rgba(74,188,239,.25) 0%,transparent 60%);
+  filter:blur(40px);animation:floatGlow 8s ease-in-out infinite;
+}
+@keyframes floatGlow{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(8px,-8px) scale(1.05)}}
+.sintropia-svg{width:100%;height:100%;overflow:visible}
+.sintropia-svg .knot{
+  fill:none;stroke:var(--accent-cyan);stroke-width:2.5;
+  stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 0 12px rgba(74,188,239,.6));
+}
+.sintropia-svg .line{
+  fill:none;stroke:var(--accent-cyan);stroke-width:2.5;
+  stroke-linecap:round;
+  filter:drop-shadow(0 0 8px rgba(74,188,239,.5));
+}
+.sintropia-svg .node{
+  fill:var(--accent-cyan);
+  filter:drop-shadow(0 0 6px rgba(74,188,239,.8));
+}
+.sintropia-svg .label{
+  font-family:var(--font-mono);font-size:11px;
+  fill:var(--text-muted);letter-spacing:.18em;text-transform:uppercase;
+}
+.sintropia-svg .label.accent{fill:var(--accent-cyan)}
+
+/* (trust-ribbon substituído pelo marquee global) */
+
+/* =====================================================================
+   PROBLEM SECTION
+   ===================================================================== */
+.problem{background:var(--bg-base)}
+.problem-grid{display:grid;grid-template-columns:1fr;gap:var(--space-5)}
+@media(min-width:880px){.problem-grid{grid-template-columns:1fr 1fr;gap:var(--space-5)}}
+
+.problem-card{
+  background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--radius-xl);padding:var(--space-6);
+  position:relative;overflow:hidden;
+}
+.problem-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent 0%,var(--accent-cyan) 50%,transparent 100%);
+  opacity:.6;
+}
+.problem-card-icon{
+  width:44px;height:44px;border-radius:var(--radius-md);
+  background:var(--accent-soft);border:1px solid var(--border-default);
+  display:grid;place-items:center;color:var(--accent-cyan);margin-bottom:var(--space-4);
+}
+.problem-card h3{font-size:var(--fs-xl);margin-bottom:var(--space-3)}
+.problem-card .target-label{
+  font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--accent-cyan);
+  text-transform:uppercase;letter-spacing:.18em;margin-bottom:var(--space-2);
+  display:flex;align-items:center;gap:var(--space-2);
+}
+.problem-card p{font-size:var(--fs-base);color:var(--text-secondary);margin-bottom:var(--space-3)}
+.problem-card p:last-child{margin-bottom:0}
+.problem-list{margin:var(--space-3) 0;display:flex;flex-direction:column;gap:var(--space-2)}
+.problem-list li{
+  display:flex;gap:var(--space-3);align-items:flex-start;
+  color:var(--text-secondary);font-size:var(--fs-base);line-height:1.55;
+}
+.problem-list li svg{flex-shrink:0;color:var(--danger);margin-top:3px}
+.quote-strong{
+  display:block;font-family:var(--font-display);font-weight:var(--fw-semi);
+  font-size:var(--fs-md);color:var(--text-primary);
+  padding:var(--space-4) var(--space-5);margin-top:var(--space-4);
+  background:var(--bg-elevated);border-left:3px solid var(--accent-cyan);
+  border-radius:var(--radius-sm);line-height:1.35;
+}
+
+/* =====================================================================
+   SOLUTION SECTION
+   ===================================================================== */
+.solution{background:var(--bg-deep)}
+.solution-intro{
+  display:grid;grid-template-columns:1fr;gap:var(--space-5);align-items:start;
+}
+@media(min-width:980px){.solution-intro{grid-template-columns:1.05fr 1fr;gap:var(--space-7)}}
+.solution-text p{margin-bottom:var(--space-3);font-size:var(--fs-md)}
+.solution-text p:last-child{margin-bottom:0}
+.outcomes-card{
+  background:var(--bg-surface);border:1px solid var(--border-default);
+  border-radius:var(--radius-xl);padding:var(--space-6);position:relative;overflow:hidden;
+}
+.outcomes-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--gradient-cta);
+}
+.outcomes-card h4{font-size:var(--fs-md);margin-bottom:var(--space-4);color:var(--accent-cyan);text-transform:uppercase;letter-spacing:.12em;font-family:var(--font-mono);font-weight:var(--fw-medium);font-size:var(--fs-xs)}
+.outcomes-list{display:flex;flex-direction:column;gap:var(--space-3)}
+.outcomes-list li{
+  display:flex;gap:var(--space-3);align-items:flex-start;
+  color:var(--text-secondary);font-size:var(--fs-sm);line-height:1.5;
+}
+.outcomes-list li svg{flex-shrink:0;color:var(--accent-cyan);margin-top:2px}
+.outcomes-list li strong{color:var(--text-primary);font-weight:var(--fw-semi)}
+
+.divider-line{
+  margin:var(--space-8) auto 0;max-width:880px;
+  padding-top:var(--space-7);border-top:1px solid var(--border-subtle);
+}
+
+/* =====================================================================
+   AUTHORITY SECTION
+   ===================================================================== */
+.authority{background:var(--bg-base)}
+.authority-grid{
+  display:grid;grid-template-columns:1fr;gap:var(--space-5);align-items:center;
+}
+@media(min-width:980px){.authority-grid{grid-template-columns:.85fr 1.15fr;gap:var(--space-7)}}
+
+.authority-portrait{
+  position:relative;border-radius:var(--radius-2xl);
+  background:linear-gradient(135deg,var(--bg-elevated) 0%,var(--bg-surface) 100%);
+  border:1px solid var(--border-default);overflow:hidden;
+  padding:var(--space-6) var(--space-5);
+}
+.authority-portrait::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 20%,var(--accent-soft) 0%,transparent 55%);
+  pointer-events:none;
+}
+.portrait-content{
+  position:relative;text-align:center;
+  display:flex;flex-direction:column;align-items:center;
+  gap:var(--space-4);
+}
+@keyframes rotateRing{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+.portrait-name{
+  font-family:var(--font-display);font-size:var(--fs-xl);
+  font-weight:var(--fw-bold);letter-spacing:-.02em;
+  margin-top:var(--space-2);margin-bottom:2px;
+}
+.portrait-role{font-size:var(--fs-sm);color:var(--text-muted);line-height:1.4;max-width:340px}
+
+/* Badge com credencial principal — substitui as 3 stats genéricas */
+.portrait-credential{
+  display:inline-flex;align-items:center;gap:var(--space-2);
+  padding:var(--space-2) var(--space-4);
+  background:rgba(74,188,239,.08);
+  border:1px solid var(--border-default);
+  border-radius:var(--radius-full);
+  flex-wrap:wrap;justify-content:center;
+}
+.portrait-credential-num{
+  font-family:var(--font-display);font-weight:var(--fw-bold);
+  font-size:var(--fs-lg);letter-spacing:-.01em;
+  background:var(--gradient-text);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.portrait-credential-sep{color:var(--accent-cyan);font-weight:bold;font-size:var(--fs-sm)}
+.portrait-credential-text{
+  font-size:.8125rem;color:var(--text-secondary);font-weight:var(--fw-medium);
+}
+
+/* Pull-quote do Fábio */
+.portrait-quote{
+  font-family:var(--font-display);font-size:var(--fs-md);
+  font-weight:var(--fw-semi);font-style:italic;
+  color:var(--text-primary);line-height:1.45;
+  margin:0;padding:var(--space-4) var(--space-2) 0;
+  border-top:1px solid var(--border-subtle);
+  width:100%;
+}
+.portrait-quote em{
+  color:var(--accent-cyan);font-style:normal;font-weight:var(--fw-bold);
+  background:var(--gradient-text);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.authority-text p{margin-bottom:var(--space-3);font-size:var(--fs-md)}
+.authority-text p:last-child{margin-bottom:0}
+.authority-pull{
+  display:block;font-family:var(--font-display);font-weight:var(--fw-semi);
+  font-size:var(--fs-lg);color:var(--text-primary);
+  padding:var(--space-4) var(--space-5);margin:var(--space-4) 0;
+  background:var(--bg-surface);border-left:3px solid var(--accent-cyan);
+  border-radius:var(--radius-sm);line-height:1.35;
+}
+
+/* =====================================================================
+   METHOD SECTION (Sintrópico)
+   ===================================================================== */
+.method{background:var(--bg-deep);position:relative;overflow:hidden}
+.method::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 80% 30%,var(--accent-soft) 0%,transparent 50%);
+  pointer-events:none;
+}
+.method-grid{display:grid;grid-template-columns:1fr;gap:var(--space-5);align-items:center;position:relative}
+@media(min-width:980px){.method-grid{grid-template-columns:1fr 1fr;gap:var(--space-7)}}
+.method-text p{margin-bottom:var(--space-3);font-size:var(--fs-md)}
+.method-text p:last-child{margin-bottom:0}
+.method-text strong{color:var(--text-primary);font-weight:var(--fw-semi)}
+
+/* =====================================================================
+   ÁRVORE SINTRÓPICA — Imagem grande + labels distribuídas radialmente
+   ===================================================================== */
+.method-tree-canvas{
+  position:relative;width:100%;
+  max-width:1200px;margin:0 auto;
+}
+
+/* Árvore (centro, grande, BACKGROUND atrás das labels) */
+.tree-art{
+  position:relative;width:100%;max-width:380px;margin:0 auto;
+  aspect-ratio:722.59/829.33;
+  /* sem z-index → não cria stacking context → "Hotelaria Viva" interno pode subir até z:5 */
+}
+.tree-art-img{
+  width:100%;height:100%;object-fit:contain;display:block;
+  filter:drop-shadow(0 0 42px rgba(74,188,239,.32));
+}
+
+/* Label central sobre o tronco — Hotelaria Viva (na frente da árvore) */
+.tree-art-label{
+  position:absolute;top:51%;left:50%;
+  transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0;
+  padding:var(--space-3) var(--space-5);
+  background:rgba(8,17,31,.92);
+  border:1px solid var(--border-strong);
+  border-radius:var(--radius-md);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  z-index:5;text-align:center;white-space:nowrap;
+  box-shadow:0 4px 24px rgba(0,0,0,.5);line-height:1.1;
+}
+.tree-art-label-pre{
+  font-family:var(--font-mono);font-size:.625rem;
+  color:var(--text-muted);text-transform:uppercase;letter-spacing:.22em;
+}
+.tree-art-label-main{
+  font-family:var(--font-display);font-weight:var(--fw-bold);
+  font-size:clamp(.9rem,1.4vw,1.125rem);letter-spacing:-.01em;
+  background:var(--gradient-text);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+
+/* Eyebrows (frutos topo / raízes base) — reduzidos 15% */
+.tree-eyebrow{
+  font-family:var(--font-display);font-size:clamp(.95rem,1.7vw,1.275rem);
+  text-transform:uppercase;letter-spacing:.18em;
+  color:var(--accent-cyan);font-weight:var(--fw-bold);
+  text-align:center;display:block;
+  text-shadow:0 0 16px rgba(74,188,239,.4);
+}
+.tree-eyebrow-bottom{color:var(--text-secondary);text-shadow:0 0 12px rgba(74,188,239,.2)}
+
+/* Grupos de labels — mobile: stack vertical */
+.tree-group{
+  display:flex;flex-direction:column;align-items:center;
+  gap:var(--space-2);margin:var(--space-4) 0;
+}
+
+/* Tag pill — estilo do design system */
+.tree-tag{
+  display:inline-flex;align-items:center;gap:var(--space-2);
+  font-family:var(--font-body);font-size:.8125rem;
+  font-weight:var(--fw-medium);color:var(--text-secondary);
+  padding:var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+  background:rgba(13,23,38,.85);
+  border:1px solid var(--border-default);
+  border-radius:var(--radius-full);
+  white-space:nowrap;text-align:center;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:all var(--duration) var(--ease-out);
+  cursor:default;
+}
+.tree-tag::before{
+  content:'';width:8px;height:8px;border-radius:50%;
+  background:var(--accent-cyan);
+  box-shadow:0 0 8px var(--accent-cyan);
+  flex-shrink:0;
+}
+.tree-tag:hover{
+  border-color:var(--accent-cyan);
+  background:rgba(13,23,38,.95);
+  color:var(--text-primary);
+}
+.tree-tag-galho{background:rgba(74,188,239,.14);font-weight:var(--fw-semi)}
+.tree-tag-galho::before{background:#fff;box-shadow:0 0 10px var(--accent-cyan)}
+.tree-tag-fruto{color:var(--text-primary)}
+
+/* =====================================================================
+   DESKTOP — Layout radial (árvore centro + labels ao redor)
+   ===================================================================== */
+@media(min-width:900px){
+  .method-tree-canvas{
+    height:0;padding-bottom:92%;  /* canvas mais alto = espaço extra entre árvore e eyebrows */
+  }
+
+  /* Árvore: centro, ocupando ~66% da largura (grande, background) */
+  .tree-art{
+    position:absolute;top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    width:66%;max-width:780px;margin:0;
+  }
+
+  /* Cada grupo de labels cobre todo o canvas para posicionar absolutamente seus filhos */
+  .tree-group{
+    position:absolute;inset:0;
+    margin:0;display:block;pointer-events:none;
+    z-index:2;
+  }
+  .tree-tag,.tree-eyebrow{position:absolute;pointer-events:auto;z-index:2}
+
+  /* Eyebrows topo/base — afastados da árvore */
+  .tree-eyebrow-top{top:-12px;left:50%;transform:translateX(-50%)}
+  .tree-eyebrow-bottom{bottom:-12px;left:50%;transform:translateX(-50%)}
+
+  /* FRUTOS (6) — posições definidas manualmente via edit mode */
+  .pos-f1{top:9.6%;left:38.1%}                              /* Equipe Alinhada */
+  .pos-f2{top:19.7%;left:-2.5%}                             /* Padrão Sustentado */
+  .pos-f3{top:30.1%;left:-9.3%}                             /* Decisões com Segurança */
+  .pos-f4{top:9.9%;left:67.5%}                              /* Operação Consistente */
+  .pos-f5{top:19.8%;left:73.4%}                             /* Crescimento Previsível */
+  .pos-f6{top:10.1%;left:14.8%}                             /* Legado */
+
+  /* GALHOS (5) — pilares do método */
+  .pos-g1{top:41.8%;left:1.1%}                              /* Gestão de Equipes */
+  .pos-g2{top:30.5%;left:75.9%}                             /* Padrão Operacional */
+  .pos-g3{top:51.6%;left:7.3%}                              /* Liderança Gerencial */
+  .pos-g4{top:42.3%;left:70.2%}                             /* Tomada de Decisão */
+  .pos-g5{top:52.1%;left:62.8%}                             /* Resultados & Performance */
+
+  /* RAÍZES (6) — fundamentos da mentalidade */
+  .pos-r1{top:76%;left:-5%}                                 /* Consciência Gerencial */
+  .pos-r2{top:86.5%;left:63.6%}                             /* Realidade Hoteleira */
+  .pos-r3{top:85.6%;left:13.3%}                             /* Propósito Claro */
+  .pos-r4{top:67.1%;left:-9.1%}                             /* Mentalidade Sintrópica */
+  .pos-r5{top:67.8%;left:77%}                               /* Maturidade Profissional */
+  .pos-r6{top:77.2%;left:76%}                               /* Posicionamento de Líder */
+}
+
+/* Em telas muito largas, aumenta ainda mais a árvore */
+@media(min-width:1100px){
+  .tree-art{width:62%;max-width:840px}
+}
+
+/* =====================================================================
+   MOBILE — Stack vertical
+   ===================================================================== */
+@media(max-width:899px){
+  .method-tree-canvas{display:flex;flex-direction:column;gap:var(--space-4)}
+  .tree-art{order:2;max-width:280px}
+  .tree-group-frutos{order:1}
+  .tree-group-galhos{order:3}
+  .tree-group-raizes{order:4}
+  .tree-group{
+    display:flex;flex-direction:row;flex-wrap:wrap;
+    justify-content:center;gap:var(--space-2);
+  }
+  .tree-eyebrow{width:100%;flex:1 0 100%}
+  .tree-eyebrow-top{order:-1}
+  .tree-eyebrow-bottom{order:99}
+}
+
+/* =====================================================================
+   Animações reveal (sincronizadas com .method.in)
+   ===================================================================== */
+.method-tree-canvas .tree-tag,
+.method-tree-canvas .tree-eyebrow,
+.method-tree-canvas .tree-art-img,
+.method-tree-canvas .tree-art-label{
+  opacity:0;
+  transition:opacity 700ms var(--ease-out),transform 700ms var(--ease-out);
+}
+.method-tree-canvas .tree-tag{transform:translateY(8px)}
+
+.method.in .method-tree-canvas .tree-art-img{opacity:1;transition-delay:100ms}
+.method.in .method-tree-canvas .tree-art-label{opacity:1;transition-delay:700ms}
+.method.in .method-tree-canvas .tree-eyebrow-top{opacity:1;transition-delay:200ms}
+.method.in .method-tree-canvas .tree-eyebrow-bottom{opacity:1;transition-delay:1700ms}
+
+.method.in .method-tree-canvas .tree-tag{opacity:1;transform:translateY(0)}
+.method.in .pos-f1{transition-delay:300ms}
+.method.in .pos-f2{transition-delay:380ms}
+.method.in .pos-f3{transition-delay:460ms}
+.method.in .pos-f4{transition-delay:540ms}
+.method.in .pos-f5{transition-delay:620ms}
+.method.in .pos-g1{transition-delay:800ms}
+.method.in .pos-g2{transition-delay:880ms}
+.method.in .pos-g3{transition-delay:960ms}
+.method.in .pos-g4{transition-delay:1040ms}
+.method.in .pos-g5{transition-delay:1120ms}
+.method.in .pos-r1{transition-delay:1300ms}
+.method.in .pos-r2{transition-delay:1380ms}
+.method.in .pos-r3{transition-delay:1460ms}
+.method.in .pos-r4{transition-delay:1540ms}
+.method.in .pos-r5{transition-delay:1620ms}
+.method.in .pos-r6{transition-delay:1700ms}
+
+@media(prefers-reduced-motion:reduce){
+  .method-tree-canvas .tree-tag,
+  .method-tree-canvas .tree-eyebrow,
+  .method-tree-canvas .tree-art-img,
+  .method-tree-canvas .tree-art-label{
+    opacity:1;transform:none;transition:none;
+  }
+  .method.in .method-tree-canvas .tree-art-label{
+    transform:translate(-50%,-50%);
+  }
+  .method.in .pos-g5{transform:translate(-50%,250%)}
+}
+
+/* =====================================================================
+   MODULES SECTION
+   ===================================================================== */
+.modules{background:var(--bg-base)}
+.modules-grid{
+  display:grid;grid-template-columns:1fr;gap:var(--space-4);
+}
+@media(min-width:680px){.modules-grid{grid-template-columns:1fr 1fr;gap:var(--space-4)}}
+@media(min-width:1100px){.modules-grid{grid-template-columns:repeat(4,1fr);gap:var(--space-4)}}
+
+.module-card{
+  background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--radius-xl);padding:0;
+  display:flex;flex-direction:column;
+  transition:all var(--duration) var(--ease-out);
+  position:relative;overflow:hidden;min-height:100%;
+}
+.module-card:hover{
+  border-color:var(--border-default);transform:translateY(-4px);
+  box-shadow:var(--shadow-lg);
+}
+.module-card::before{
+  content:'';position:absolute;top:0;left:0;width:0;height:2px;z-index:3;
+  background:var(--gradient-cta);transition:width 600ms var(--ease-out);
+}
+.module-card:hover::before{width:100%}
+
+.module-cover{
+  width:100%;aspect-ratio:16/9;overflow:hidden;
+  position:relative;background:var(--bg-elevated);
+}
+.module-cover img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform 900ms var(--ease-out);
+}
+.module-card:hover .module-cover img{transform:scale(1.04)}
+
+.module-body{
+  padding:var(--space-5);display:flex;flex-direction:column;flex:1;
+}
+.module-summary{
+  font-size:var(--fs-sm);color:var(--text-secondary);
+  margin-bottom:var(--space-4);line-height:1.55;
+}
+.module-learn-label{
+  font-family:var(--font-mono);font-size:var(--fs-xs);
+  color:var(--accent-cyan);text-transform:uppercase;letter-spacing:.15em;
+  margin-bottom:var(--space-3);display:block;
+}
+.module-list{display:flex;flex-direction:column;gap:var(--space-2);margin-top:0}
+.module-list li{
+  display:flex;gap:var(--space-2);align-items:flex-start;
+  font-size:.8125rem;color:var(--text-secondary);line-height:1.5;
+}
+.module-list li svg{flex-shrink:0;color:var(--accent-cyan);margin-top:3px;width:14px;height:14px}
+
+/* Visually hidden utility (acessibilidade) */
+.visually-hidden{
+  position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+/* =====================================================================
+   PILARES — Diagrama orbital animado (5 pilares)
+   ===================================================================== */
+.pillars{background:var(--bg-deep);position:relative;overflow:hidden}
+.pillars::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,rgba(74,188,239,.08) 0%,transparent 60%);
+}
+.pillars-stage{
+  position:relative;width:100%;
+  aspect-ratio:1.45;max-width:1100px;margin:var(--space-5) auto 0;
+}
+.pillars-bg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1}
+.pillars-bg .orbit-outer{
+  fill:none;stroke:rgba(74,188,239,.18);stroke-width:1;stroke-dasharray:2 6;
+}
+.pillars-bg .orbit-rotating{
+  fill:none;stroke:rgba(74,188,239,.08);stroke-width:1;stroke-dasharray:4 10;
+  transform-origin:center;animation:orbitRot 80s linear infinite;
+}
+@keyframes orbitRot{to{transform:rotate(360deg)}}
+.pillars-bg .conn-line{
+  stroke:var(--accent-cyan);stroke-width:1.2;opacity:.6;
+  stroke-dasharray:600;stroke-dashoffset:600;
+  transition:stroke-dashoffset 1400ms var(--ease-out);
+}
+.pillars.in .pillars-bg .conn-line{stroke-dashoffset:0}
+.pillars.in .conn-line.l1{transition-delay:200ms}
+.pillars.in .conn-line.l2{transition-delay:320ms}
+.pillars.in .conn-line.l3{transition-delay:440ms}
+.pillars.in .conn-line.l4{transition-delay:560ms}
+.pillars.in .conn-line.l5{transition-delay:680ms}
+.pillars-bg .orbit-dot{
+  fill:var(--accent-cyan);filter:drop-shadow(0 0 6px var(--accent-cyan));
+  opacity:0;animation:dotFade 4s ease-in-out infinite;
+}
+.pillars-bg .orbit-dot.d1{animation-delay:0s}
+.pillars-bg .orbit-dot.d2{animation-delay:.8s}
+.pillars-bg .orbit-dot.d3{animation-delay:1.6s}
+.pillars-bg .orbit-dot.d4{animation-delay:2.4s}
+.pillars-bg .orbit-dot.d5{animation-delay:3.2s}
+@keyframes dotFade{0%,100%{opacity:.3}50%{opacity:1}}
+
+.pillars-core{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:32%;text-align:center;z-index:2;
+}
+.pillars-core::before{
+  content:'';position:absolute;inset:-30%;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(74,188,239,.18) 0%,transparent 65%);
+  animation:coreBreath 4s ease-in-out infinite;
+}
+@keyframes coreBreath{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.08);opacity:1}}
+.pillars-core-label{
+  font-family:var(--font-mono);font-size:.6875rem;
+  color:var(--text-muted);text-transform:uppercase;letter-spacing:.2em;
+  display:block;margin-bottom:var(--space-2);
+}
+.pillars-core h3{
+  font-family:var(--font-display);font-size:clamp(1.375rem,2.6vw,1.875rem);
+  line-height:1.05;margin-bottom:var(--space-3);font-weight:var(--fw-bold);
+}
+.pillars-core p{
+  font-size:.8125rem;color:var(--text-secondary);line-height:1.5;
+  max-width:280px;margin:0 auto;
+}
+
+.pillar-item{
+  position:absolute;display:flex;align-items:center;gap:var(--space-3);
+  width:clamp(220px,22vw,260px);z-index:3;
+  opacity:0;transform:translateY(20px);
+  transition:opacity 800ms var(--ease-out),transform 800ms var(--ease-out);
+}
+.pillars.in .pillar-item{opacity:1;transform:translateY(0)}
+.pillars.in .pillar-item.p1{transition-delay:700ms}
+.pillars.in .pillar-item.p2{transition-delay:820ms}
+.pillars.in .pillar-item.p3{transition-delay:940ms}
+.pillars.in .pillar-item.p4{transition-delay:1060ms}
+.pillars.in .pillar-item.p5{transition-delay:1180ms}
+
+/* Posicionamento desktop — orbital */
+.pillar-item.p1{top:0;left:50%;transform:translateY(20px) translateX(-15%)}
+.pillars.in .pillar-item.p1{transform:translateY(0) translateX(-15%)}
+.pillar-item.p2{top:26%;right:-2%}
+.pillar-item.p3{bottom:4%;right:6%}
+.pillar-item.p4{bottom:4%;left:6%;flex-direction:row-reverse;text-align:right}
+.pillar-item.p5{top:26%;left:-2%;flex-direction:row-reverse;text-align:right}
+
+.pillar-icon{
+  width:64px;height:64px;flex-shrink:0;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,var(--bg-elevated) 0%,var(--bg-surface) 100%);
+  border:1.5px solid var(--accent-cyan);
+  display:grid;place-items:center;color:var(--accent-cyan);
+  box-shadow:0 0 24px rgba(74,188,239,.35),inset 0 0 12px rgba(74,188,239,.12);
+  transition:all var(--duration) var(--ease-out);position:relative;
+}
+.pillar-icon::before{
+  content:'';position:absolute;inset:-6px;border-radius:50%;
+  border:1px dashed rgba(74,188,239,.3);
+  animation:rotateRing 28s linear infinite;
+}
+.pillar-item:hover .pillar-icon{
+  transform:scale(1.08);
+  box-shadow:0 0 32px rgba(74,188,239,.7),inset 0 0 16px rgba(74,188,239,.25);
+}
+.pillar-num{
+  font-family:var(--font-mono);font-size:var(--fs-md);font-weight:var(--fw-bold);
+  color:var(--accent-cyan);display:block;margin-bottom:var(--space-1);
+  text-shadow:0 0 12px rgba(74,188,239,.5);
+}
+.pillar-text h4{
+  font-family:var(--font-display);font-size:.875rem;font-weight:var(--fw-bold);
+  text-transform:uppercase;letter-spacing:.06em;
+  margin-bottom:var(--space-2);line-height:1.2;color:var(--text-primary);
+}
+.pillar-text p{
+  font-size:.8125rem;color:var(--text-secondary);line-height:1.5;margin:0;
+}
+
+/* Mobile — stack vertical */
+@media(max-width:880px){
+  .pillars-stage{aspect-ratio:auto;display:flex;flex-direction:column;gap:var(--space-3);max-width:none}
+  .pillars-bg{display:none}
+  .pillars-core{
+    position:relative;top:auto;left:auto;transform:none;width:100%;
+    padding:var(--space-5);background:var(--bg-surface);
+    border:1px solid var(--border-default);border-radius:var(--radius-xl);
+  }
+  .pillars-core::before{display:none}
+  .pillars-core h3{font-size:1.5rem}
+  .pillar-item,.pillar-item.p1,.pillar-item.p2,.pillar-item.p3,.pillar-item.p4,.pillar-item.p5{
+    position:relative;width:100%;opacity:1;transform:none;transition:none;
+    background:var(--bg-surface);border:1px solid var(--border-subtle);
+    border-radius:var(--radius-lg);padding:var(--space-4);
+    inset:auto;flex-direction:row;text-align:left;
+  }
+  .pillar-icon{width:48px;height:48px}
+}
+
+/* =====================================================================
+   PRICING — Stack com preço (alto valor agregado)
+   ===================================================================== */
+.pricing{background:var(--bg-base);position:relative;overflow:hidden}
+.pricing::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 70% 30%,rgba(74,188,239,.06) 0%,transparent 60%);
+}
+.pricing-grid{
+  display:grid;grid-template-columns:1fr;gap:var(--space-5);position:relative;z-index:2;
+}
+@media(min-width:980px){.pricing-grid{grid-template-columns:1fr 1fr;gap:var(--space-5);align-items:stretch}}
+
+.pricing-card{
+  background:linear-gradient(180deg,var(--bg-elevated) 0%,var(--bg-surface) 100%);
+  border:1px solid var(--border-default);border-radius:var(--radius-2xl);
+  padding:clamp(var(--space-5),3.5vw,var(--space-7));
+  position:relative;overflow:hidden;display:flex;flex-direction:column;
+}
+.pricing-included h3{
+  font-family:var(--font-display);font-size:clamp(1.25rem,2.2vw,1.625rem);
+  font-weight:var(--fw-bold);text-transform:uppercase;letter-spacing:-.01em;
+  line-height:1.15;margin-bottom:var(--space-2);
+}
+.pricing-included h3::after{
+  content:'';display:block;width:48px;height:3px;
+  background:var(--gradient-cta);border-radius:2px;margin-top:var(--space-3);
+}
+.pricing-items{display:flex;flex-direction:column;gap:var(--space-2);margin-top:var(--space-5);flex:1}
+.pricing-item{
+  display:grid;grid-template-columns:44px 1fr auto;gap:var(--space-3);
+  align-items:center;padding:var(--space-4);
+  background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--radius-md);transition:all var(--duration) var(--ease-out);
+}
+.pricing-item:hover{border-color:var(--border-default);transform:translateX(4px)}
+.pricing-item-icon{
+  width:44px;height:44px;border-radius:var(--radius-sm);
+  background:var(--accent-soft);border:1px solid var(--border-default);
+  display:grid;place-items:center;color:var(--accent-cyan);flex-shrink:0;
+}
+.pricing-item-text strong{
+  display:block;font-size:var(--fs-sm);font-weight:var(--fw-semi);
+  color:var(--text-primary);margin-bottom:2px;
+}
+.pricing-item-text p{font-size:.75rem;color:var(--text-muted);line-height:1.4;margin:0}
+.pricing-item-value{
+  font-family:var(--font-mono);font-size:var(--fs-md);font-weight:var(--fw-bold);
+  color:var(--accent-cyan);white-space:nowrap;
+}
+
+.pricing-total{
+  margin-top:var(--space-4);padding:var(--space-5);
+  background:rgba(74,188,239,.06);border:1px solid var(--border-strong);
+  border-radius:var(--radius-lg);
+  display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap;
+}
+.pricing-total-label strong{
+  display:block;color:var(--text-primary);font-size:var(--fs-sm);
+  font-weight:var(--fw-bold);letter-spacing:.12em;text-transform:uppercase;
+}
+.pricing-total-label small{font-size:.75rem;color:var(--text-muted);margin-top:2px;display:block}
+.pricing-total-value{
+  font-family:var(--font-display);font-size:1.5rem;font-weight:var(--fw-bold);
+  color:var(--text-muted);text-decoration:line-through;
+  text-decoration-color:var(--danger);text-decoration-thickness:2.5px;
+}
+
+.pricing-offer{
+  background:linear-gradient(180deg,var(--bg-elevated) 0%,var(--bg-surface) 100%);
+  border:1px solid var(--border-strong);border-radius:var(--radius-2xl);
+  padding:clamp(var(--space-5),3.5vw,var(--space-7));
+  position:relative;overflow:hidden;text-align:center;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.pricing-offer::before{
+  content:'';position:absolute;inset:-1px;border-radius:var(--radius-2xl);padding:1.5px;
+  background:var(--gradient-cta);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;opacity:.8;pointer-events:none;
+}
+.pricing-offer::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 30%,rgba(74,188,239,.18) 0%,transparent 50%);
+}
+.pricing-offer > *{position:relative;z-index:1}
+.pricing-star{
+  width:48px;height:48px;border-radius:50%;margin:0 auto var(--space-3);
+  background:var(--accent-soft);border:1px solid var(--border-default);
+  display:grid;place-items:center;color:var(--accent-cyan);
+}
+.pricing-offer h3{
+  font-family:var(--font-display);font-size:clamp(1.25rem,2.4vw,1.625rem);
+  font-weight:var(--fw-bold);text-transform:uppercase;line-height:1.2;
+  margin-bottom:var(--space-5);max-width:420px;margin-left:auto;margin-right:auto;
+}
+.pricing-divider{
+  width:48px;height:1px;background:var(--border-default);margin:var(--space-3) auto;
+  position:relative;
+}
+.pricing-divider::before{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:24px;height:24px;border-radius:50%;
+  background:var(--bg-elevated);border:1px solid var(--border-default);
+}
+.pricing-divider::after{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:10px;height:10px;border-radius:50%;background:var(--accent-cyan);
+  box-shadow:0 0 8px var(--accent-cyan);
+}
+.pricing-label{
+  font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--text-muted);
+  text-transform:uppercase;letter-spacing:.2em;display:block;margin:var(--space-3) 0 var(--space-2);
+}
+.pricing-amount{
+  font-family:var(--font-display);font-weight:var(--fw-black);
+  font-size:clamp(3rem,8vw,4.5rem);line-height:1;
+  background:var(--gradient-text);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;letter-spacing:-.03em;margin-bottom:var(--space-2);
+}
+.pricing-amount .currency{font-size:.5em;vertical-align:top;margin-right:4px;font-weight:var(--fw-bold)}
+.pricing-amount .cents{font-size:.55em;font-weight:var(--fw-bold)}
+.pricing-payment{
+  font-family:var(--font-mono);font-size:var(--fs-sm);color:var(--text-secondary);
+  text-transform:uppercase;letter-spacing:.2em;display:block;margin-bottom:var(--space-2);
+}
+.pricing-installments{
+  font-size:.8125rem;color:var(--text-muted);margin-bottom:var(--space-5);
+}
+.pricing-installments strong{color:var(--accent-cyan);font-weight:var(--fw-semi)}
+.pricing-cta{width:100%;margin-bottom:var(--space-4)}
+.pricing-cta.pulse{animation:ctaPulse 2.4s ease-in-out infinite}
+@keyframes ctaPulse{
+  0%,100%{box-shadow:var(--glow-cta)}
+  50%{box-shadow:0 12px 40px rgba(45,142,255,.6),0 0 40px rgba(74,188,239,.55)}
+}
+.pricing-badges{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-3);margin-top:var(--space-5);
+  padding-top:var(--space-5);border-top:1px solid var(--border-subtle);
+}
+@media(min-width:560px){.pricing-badges{grid-template-columns:repeat(4,1fr)}}
+.pricing-badge{text-align:center;padding:var(--space-2) var(--space-1)}
+.pricing-badge-icon{
+  width:36px;height:36px;border-radius:50%;margin:0 auto var(--space-2);
+  background:var(--accent-soft);border:1px solid var(--border-default);
+  display:grid;place-items:center;color:var(--accent-cyan);
+}
+.pricing-badge strong{
+  display:block;font-size:.6875rem;font-weight:var(--fw-bold);
+  color:var(--text-primary);text-transform:uppercase;letter-spacing:.06em;
+  margin-bottom:var(--space-1);line-height:1.2;
+}
+.pricing-badge small{font-size:.6875rem;color:var(--text-muted);line-height:1.35;display:block}
+.pricing-footer-text{
+  text-align:center;margin-top:var(--space-5);
+  font-size:var(--fs-sm);color:var(--text-muted);font-style:italic;line-height:1.5;
+}
+
+/* =====================================================================
+   FOR-WHOM SECTION
+   ===================================================================== */
+.for-whom{background:var(--bg-deep)}
+.for-whom-card{
+  background:var(--bg-surface);border:1px solid var(--border-default);
+  border-radius:var(--radius-2xl);padding:clamp(var(--space-5),4vw,var(--space-7));
+  position:relative;overflow:hidden;
+}
+.for-whom-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--gradient-cta);box-shadow:0 0 16px var(--accent-cyan);
+}
+.for-whom-list{display:grid;grid-template-columns:1fr;gap:var(--space-4)}
+@media(min-width:780px){.for-whom-list{grid-template-columns:1fr 1fr;gap:var(--space-5)}}
+.for-whom-item{
+  display:flex;gap:var(--space-4);align-items:flex-start;
+  padding:var(--space-4);border-radius:var(--radius-md);
+  background:var(--bg-elevated);border:1px solid var(--border-subtle);
+  transition:all var(--duration) var(--ease-out);
+}
+.for-whom-item:hover{border-color:var(--border-default);transform:translateY(-2px)}
+.for-whom-item-icon{
+  width:36px;height:36px;border-radius:var(--radius-sm);flex-shrink:0;
+  background:var(--accent-soft);border:1px solid var(--border-default);
+  display:grid;place-items:center;color:var(--accent-cyan);
+}
+.for-whom-item p{font-size:var(--fs-sm);color:var(--text-secondary);line-height:1.5;margin:0}
+
+.exclude-bar{
+  margin-top:var(--space-6);padding:var(--space-5);
+  background:var(--bg-elevated);border-left:3px solid var(--warning);
+  border-radius:var(--radius-md);
+}
+.exclude-bar p{font-size:var(--fs-sm);color:var(--text-secondary);margin:0}
+.exclude-bar strong{color:var(--text-primary);font-weight:var(--fw-semi)}
+
+/* =====================================================================
+   DIFFERENTIALS
+   ===================================================================== */
+.differentials{background:var(--bg-base)}
+.diff-grid{display:grid;grid-template-columns:1fr;gap:var(--space-4)}
+@media(min-width:680px){.diff-grid{grid-template-columns:1fr 1fr;gap:var(--space-4)}}
+@media(min-width:1100px){
+  .diff-grid{grid-template-columns:repeat(6,1fr);gap:var(--space-4)}
+  .diff-card:nth-child(1),.diff-card:nth-child(2),.diff-card:nth-child(3){grid-column:span 2}
+  .diff-card:nth-child(4),.diff-card:nth-child(5){grid-column:span 3}
+}
+.diff-card{
+  background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--radius-xl);padding:var(--space-5);
+  transition:all var(--duration) var(--ease-out);
+  position:relative;overflow:hidden;
+}
+.diff-card:hover{
+  border-color:var(--border-default);transform:translateY(-4px);
+  box-shadow:var(--shadow-md),var(--glow-cyan-sm);
+}
+.diff-icon{
+  width:48px;height:48px;border-radius:var(--radius-md);
+  background:var(--accent-soft);border:1px solid var(--border-default);
+  display:grid;place-items:center;color:var(--accent-cyan);
+  margin-bottom:var(--space-4);
+}
+.diff-card h5{font-size:var(--fs-md);margin-bottom:var(--space-3);font-weight:var(--fw-semi)}
+.diff-card p{font-size:var(--fs-sm);color:var(--text-muted);line-height:1.55}
+
+/* =====================================================================
+   INCLUDED STACK
+   ===================================================================== */
+.included{background:var(--bg-deep)}
+.stack-card{
+  background:linear-gradient(180deg,var(--bg-elevated) 0%,var(--bg-surface) 100%);
+  border:1px solid var(--border-strong);border-radius:var(--radius-2xl);
+  padding:clamp(var(--space-5),4vw,var(--space-7));
+  position:relative;overflow:hidden;
+}
+.stack-card::before{
+  content:'';position:absolute;inset:-1px;border-radius:var(--radius-2xl);padding:1px;
+  background:var(--gradient-cta);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;opacity:.6;pointer-events:none;
+}
+.stack-badge{
+  display:inline-block;padding:var(--space-1) var(--space-3);
+  background:var(--gradient-cta);color:#fff;font-size:var(--fs-xs);
+  font-weight:var(--fw-bold);text-transform:uppercase;letter-spacing:.1em;
+  border-radius:var(--radius-full);margin-bottom:var(--space-5);
+}
+.stack-list{display:flex;flex-direction:column;gap:var(--space-3);margin:var(--space-5) 0}
+.stack-item{
+  display:flex;gap:var(--space-4);align-items:flex-start;
+  padding:var(--space-4);background:var(--bg-surface);
+  border:1px solid var(--border-subtle);border-radius:var(--radius-lg);
+  transition:all var(--duration) var(--ease-out);
+}
+.stack-item:hover{border-color:var(--border-default);transform:translateX(4px)}
+.stack-check{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  background:var(--gradient-cta);display:grid;place-items:center;color:#fff;
+  box-shadow:var(--glow-cyan-sm);
+}
+.stack-text h5{font-size:var(--fs-md);margin-bottom:var(--space-2);font-weight:var(--fw-semi)}
+.stack-text p{font-size:var(--fs-sm);color:var(--text-muted);line-height:1.55;margin:0}
+
+/* =====================================================================
+   TESTIMONIALS
+   ===================================================================== */
+.testimonials{background:var(--bg-base)}
+.testimonials-grid{display:grid;grid-template-columns:1fr;gap:var(--space-4)}
+@media(min-width:780px){.testimonials-grid{grid-template-columns:repeat(3,1fr);gap:var(--space-4)}}
+.testimonial-card{
+  background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--radius-xl);padding:var(--space-5);
+  display:flex;flex-direction:column;gap:var(--space-3);
+  transition:all var(--duration) var(--ease-out);position:relative;overflow:hidden;
+}
+.testimonial-card:hover{
+  border-color:var(--border-default);transform:translateY(-4px);
+  box-shadow:var(--shadow-md),var(--glow-cyan-sm);
+}
+.testimonial-quote-icon{
+  position:absolute;top:var(--space-4);right:var(--space-4);
+  color:var(--accent-cyan);opacity:.18;
+}
+.testimonial-stars{display:flex;gap:2px;color:var(--accent-cyan)}
+.testimonial-text{
+  font-size:var(--fs-md);color:var(--text-primary);line-height:1.55;font-style:italic;
+}
+.testimonial-author{
+  display:flex;align-items:center;gap:var(--space-3);
+  margin-top:auto;padding-top:var(--space-4);
+  border-top:1px solid var(--border-subtle);
+}
+.testimonial-avatar{
+  width:44px;height:44px;border-radius:50%;flex-shrink:0;
+  background:var(--gradient-cta);display:grid;place-items:center;
+  color:#fff;font-weight:var(--fw-bold);font-size:var(--fs-sm);
+}
+.testimonial-name{font-weight:var(--fw-semi);font-size:var(--fs-sm);color:var(--text-primary)}
+.testimonial-role{font-size:var(--fs-xs);color:var(--text-muted);margin-top:2px}
+
+/* =====================================================================
+   SCARCITY
+   ===================================================================== */
+.scarcity{background:var(--bg-deep);position:relative;overflow:hidden}
+.scarcity::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 50%,var(--accent-soft) 0%,transparent 60%);
+  pointer-events:none;
+}
+.scarcity-card{
+  max-width:780px;margin:0 auto;text-align:center;
+  background:linear-gradient(180deg,var(--bg-elevated) 0%,var(--bg-surface) 100%);
+  border:1px solid var(--border-strong);border-radius:var(--radius-2xl);
+  padding:clamp(var(--space-6),5vw,var(--space-8));
+  position:relative;overflow:hidden;
+}
+.scarcity-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--gradient-cta);box-shadow:0 0 24px var(--accent-cyan);
+}
+.scarcity-icon{
+  width:64px;height:64px;border-radius:50%;margin:0 auto var(--space-5);
+  background:var(--accent-soft);border:1px solid var(--border-default);
+  display:grid;place-items:center;color:var(--accent-cyan);
+  box-shadow:var(--glow-cyan-md);
+}
+.scarcity-card h3{margin-bottom:var(--space-5)}
+.scarcity-card p{font-size:var(--fs-md);margin-bottom:var(--space-4);max-width:560px;margin-left:auto;margin-right:auto}
+.scarcity-counter{
+  display:inline-flex;align-items:center;gap:var(--space-3);
+  padding:var(--space-3) var(--space-5);margin-top:var(--space-3);
+  background:var(--bg-deep);border:1px solid var(--border-default);
+  border-radius:var(--radius-full);font-family:var(--font-mono);
+  font-size:var(--fs-sm);color:var(--text-secondary);
+}
+.scarcity-counter strong{color:var(--accent-cyan);font-weight:var(--fw-bold)}
+.scarcity-counter::before{
+  content:'';width:8px;height:8px;border-radius:50%;background:var(--success);
+  box-shadow:0 0 8px var(--success);animation:pulseDot 1.8s ease-in-out infinite;
+}
+
+/* =====================================================================
+   FORM SECTION
+   ===================================================================== */
+.form-section{background:var(--bg-base);scroll-margin-top:20px}
+.form-grid{display:grid;grid-template-columns:1fr;gap:var(--space-5);align-items:start}
+@media(min-width:980px){.form-grid{grid-template-columns:1fr 1.1fr;gap:var(--space-7)}}
+
+.form-intro h2{margin-bottom:var(--space-4)}
+.form-intro p{font-size:var(--fs-md);margin-bottom:var(--space-5)}
+.form-trust{display:flex;flex-direction:column;gap:var(--space-3);margin-top:var(--space-5)}
+.form-trust-item{display:flex;align-items:center;gap:var(--space-3);font-size:var(--fs-sm);color:var(--text-secondary)}
+.form-trust-item svg{color:var(--success);flex-shrink:0}
+
+.form-card{
+  background:var(--bg-surface);border:1px solid var(--border-default);
+  border-radius:var(--radius-2xl);padding:clamp(var(--space-5),3.5vw,var(--space-6));
+  position:relative;overflow:hidden;
+}
+.form-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--gradient-cta);
+}
+.form-card-header{margin-bottom:var(--space-6)}
+.form-card-header h3{margin-bottom:var(--space-2);font-size:var(--fs-xl)}
+.form-card-header p{font-size:var(--fs-sm);color:var(--text-muted);margin:0}
+
+.field{margin-bottom:var(--space-4)}
+.field-label{
+  display:block;font-size:var(--fs-sm);font-weight:var(--fw-medium);
+  color:var(--text-secondary);margin-bottom:var(--space-2);
+}
+.field-label .required{color:var(--accent-cyan);margin-left:2px}
+.input{
+  width:100%;padding:var(--space-4);min-height:48px;
+  background:var(--bg-base);border:1px solid var(--border-default);
+  border-radius:var(--radius-md);color:var(--text-primary);
+  font-family:var(--font-body);font-size:var(--fs-base);
+  transition:all var(--duration) var(--ease-out);
+}
+.input::placeholder{color:var(--text-muted)}
+.input:hover{border-color:var(--border-strong);background:var(--bg-elevated)}
+.input:focus{
+  outline:none;border-color:var(--accent-cyan);background:var(--bg-elevated);
+  box-shadow:0 0 0 4px rgba(74,188,239,.12);
+}
+.input.error{border-color:var(--danger)}
+.field-error{
+  display:none;font-size:var(--fs-xs);color:var(--danger);
+  margin-top:var(--space-2);
+}
+.field.show-error .field-error{display:block}
+.field.show-error .input{border-color:var(--danger)}
+.field-helper{font-size:var(--fs-xs);color:var(--text-muted);margin-top:var(--space-2)}
+
+.form-success{
+  display:none;padding:var(--space-6);text-align:center;
+  background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.3);
+  border-radius:var(--radius-lg);
+}
+.form-success.show{display:block;animation:fadeUp 600ms var(--ease-out)}
+.form-success-icon{
+  width:56px;height:56px;border-radius:50%;margin:0 auto var(--space-4);
+  background:rgba(52,211,153,.15);display:grid;place-items:center;color:var(--success);
+}
+.form-success h4{color:var(--success);margin-bottom:var(--space-3)}
+.form-success p{font-size:var(--fs-sm);color:var(--text-secondary);margin:0}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* =====================================================================
+   FAQ
+   ===================================================================== */
+.faq{background:var(--bg-deep)}
+.faq-list{max-width:840px;margin:0 auto;display:flex;flex-direction:column;gap:var(--space-3)}
+.faq-item{
+  background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--radius-lg);overflow:hidden;
+  transition:all var(--duration) var(--ease-out);
+}
+.faq-item:hover{border-color:var(--border-default)}
+.faq-item[open]{background:var(--bg-elevated);border-color:var(--border-default)}
+.faq-question{
+  width:100%;padding:var(--space-4) var(--space-5);display:flex;align-items:center;
+  justify-content:space-between;gap:var(--space-4);
+  background:transparent;text-align:left;cursor:pointer;
+  font-family:var(--font-display);font-weight:var(--fw-semi);
+  font-size:var(--fs-md);color:var(--text-primary);
+  line-height:1.4;min-height:60px;
+}
+.faq-question:hover{color:var(--accent-cyan)}
+.faq-icon{
+  width:32px;height:32px;border-radius:50%;flex-shrink:0;
+  background:var(--accent-soft);border:1px solid var(--border-default);
+  display:grid;place-items:center;color:var(--accent-cyan);
+  transition:transform var(--duration) var(--ease-out);
+}
+.faq-item[open] .faq-icon{transform:rotate(45deg);background:var(--gradient-cta);color:#fff;border-color:transparent}
+.faq-answer{padding:0 var(--space-5) var(--space-5);color:var(--text-secondary);font-size:var(--fs-base);line-height:1.65}
+.faq-answer p{margin-bottom:var(--space-3)}
+.faq-answer p:last-child{margin-bottom:0}
+
+/* =====================================================================
+   FINAL CTA
+   ===================================================================== */
+.final-cta{background:var(--bg-base);text-align:center;position:relative;overflow:hidden}
+.final-cta::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 50%,var(--accent-soft) 0%,transparent 60%);
+  pointer-events:none;
+}
+.final-cta-inner{position:relative;max-width:720px;margin:0 auto}
+.final-cta h2{margin-bottom:var(--space-4);font-size:clamp(2rem,5vw,var(--fs-3xl))}
+.final-cta p{font-size:var(--fs-md);margin-bottom:var(--space-3)}
+.final-cta-actions{margin-top:var(--space-6);display:flex;justify-content:center;flex-wrap:wrap;gap:var(--space-3)}
+.final-cta-micro{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--text-muted);margin-top:var(--space-4)}
+
+/* PS Section */
+.ps{background:var(--bg-deep);padding:var(--space-7) 0}
+.ps-inner{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:var(--space-3)}
+.ps-item{
+  display:flex;gap:var(--space-4);padding:var(--space-4) var(--space-5);
+  background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--radius-lg);
+}
+.ps-marker{
+  font-family:var(--font-mono);font-size:var(--fs-sm);font-weight:var(--fw-bold);
+  color:var(--accent-cyan);flex-shrink:0;line-height:1.5;
+}
+.ps-text{font-size:var(--fs-base);color:var(--text-secondary);line-height:1.6;margin:0}
+
+/* =====================================================================
+   FOOTER
+   ===================================================================== */
+.site-footer{
+  background:var(--bg-deep);border-top:1px solid var(--border-default);
+  padding:var(--space-7) 0 var(--space-4);
+}
+.footer-inner{
+  display:grid;grid-template-columns:1fr;gap:var(--space-5);
+  padding-bottom:var(--space-5);border-bottom:1px solid var(--border-subtle);
+}
+@media(min-width:760px){.footer-inner{grid-template-columns:1.5fr 1fr 1fr}}
+.footer-brand{display:flex;flex-direction:column;gap:var(--space-3)}
+.footer-brand p{font-size:var(--fs-sm);color:var(--text-muted);max-width:340px;line-height:1.55}
+.footer-col h6{
+  font-family:var(--font-mono);font-size:var(--fs-xs);font-weight:var(--fw-medium);
+  text-transform:uppercase;letter-spacing:.15em;color:var(--accent-cyan);
+  margin-bottom:var(--space-3);
+}
+.footer-col ul{display:flex;flex-direction:column;gap:var(--space-2)}
+.footer-col li{font-size:var(--fs-sm);color:var(--text-muted);line-height:1.55}
+.footer-col li a:hover{color:var(--accent-cyan)}
+.footer-col svg{flex-shrink:0;width:14px;height:14px;color:var(--accent-cyan);margin-right:8px;vertical-align:middle}
+
+.footer-bottom{
+  display:flex;flex-direction:column;align-items:center;gap:var(--space-3);
+  padding-top:var(--space-5);text-align:center;
+}
+@media(min-width:760px){
+  .footer-bottom{flex-direction:row;justify-content:space-between;text-align:left}
+}
+.footer-copy{font-size:var(--fs-xs);color:var(--text-muted)}
+.footer-credit{
+  font-size:.6875rem;color:var(--text-disabled);
+  font-family:var(--font-mono);letter-spacing:.04em;
+}
+.footer-credit a{color:var(--text-muted);transition:color var(--duration) var(--ease-out)}
+.footer-credit a:hover{color:var(--accent-cyan)}
+
+/* =====================================================================
+   ANIMAÇÕES — SCROLL REVEAL
+   ===================================================================== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 800ms var(--ease-out),transform 800ms var(--ease-out)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:80ms}
+.reveal-delay-2{transition-delay:160ms}
+.reveal-delay-3{transition-delay:240ms}
+.reveal-delay-4{transition-delay:320ms}
+.reveal-delay-5{transition-delay:400ms}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* Untangle animation (path morphing) */
+.sintropia-svg .knot-path{
+  stroke-dasharray:1200;stroke-dashoffset:1200;
+  animation:drawKnot 2.6s var(--ease-out) forwards;
+}
+.sintropia-svg .line-path{
+  stroke-dasharray:340;stroke-dashoffset:340;
+  animation:drawLine 2.4s var(--ease-out) 1.2s forwards;
+}
+.sintropia-svg .node{opacity:0;animation:fadeInNode 600ms var(--ease-out) 2.4s forwards}
+@keyframes drawKnot{to{stroke-dashoffset:0}}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+@keyframes fadeInNode{to{opacity:1}}
+
+/* Module visuals — gradual untangling */
+.mod-vis-knot{
+  fill:none;stroke:var(--accent-cyan);stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 0 6px rgba(74,188,239,.5));
+}
+
+/* =====================================================================
+   RESPONSIVE — Mobile-first refinements
+   ===================================================================== */
+@media(max-width:560px){
+  :root{--space-8:36px;--space-9:48px;--space-10:60px}
+  .hero{padding:var(--space-6) 0 0}
+  .container{padding:0 var(--space-4)}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{justify-content:center}
+  .final-cta-actions{flex-direction:column}
+  .final-cta-actions .btn{width:100%;justify-content:center}
+  .stack-item{flex-direction:column;gap:var(--space-3)}
+  .testimonial-card{padding:var(--space-4)}
+  .module-card{padding:var(--space-4)}
+  .problem-card{padding:var(--space-5)}
+  .hero-logo .brand-logo{width:180px}
+  .marquee-item{padding:0 var(--space-4);font-size:.6875rem}
+  .marquee::before,.marquee::after{width:40px}
+  .section-head{margin-bottom:var(--space-5)}
+  h1{font-size:clamp(1.875rem,7.5vw,2.25rem)!important}
+  h2{font-size:clamp(1.625rem,5.5vw,1.875rem)!important}
+}
+
+/* Scroll button utility */
+.scroll-to-form{cursor:pointer}
+
+/* Tablet adjustments */
+@media(min-width:768px) and (max-width:979px){
+  .hero-grid{gap:var(--space-6)}
+  section{padding:var(--space-7) 0}
+  .modules-grid{grid-template-columns:1fr 1fr;gap:var(--space-4)}
+}
+</style>
+</head>
+<body>
+
+<main id="top">
+
+<!-- =================================================================
+     HERO
+     ================================================================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <!-- Imagem de fundo full-bleed -->
+  <div class="hero-bg" aria-hidden="true">
+    <img src="images/hero-fabio.png" alt="" loading="eager" decoding="async" fetchpriority="high">
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+        <a href="#top" class="hero-logo reveal" aria-label="Fábio Cardoso — Hotelaria Viva">
+          <img class="brand-logo" src="images/Logo-fabio-01.svg" alt="Fábio Cardoso · Hotelaria Viva" loading="eager" decoding="async" fetchpriority="high">
+        </a>
+        <span class="eyebrow hero-eyebrow reveal reveal-delay-1">Turma com vagas limitadas a 15 participantes · Inscrições abertas</span>
+        <h1 id="hero-title" class="reveal reveal-delay-2">
+          <span class="line-break">Você não precisa de mais experiência.</span>
+          <span class="line-break">Você precisa de <span class="gradient-text">formação de verdade</span>.</span>
+        </h1>
+        <p class="hero-sub reveal reveal-delay-3">
+          A Escola de Gerentes de Hotelaria é o único programa que transforma profissionais
+          de hotel em líderes que sustentam padrão, tomam decisões com segurança
+          e conduzem equipes sem depender do dono.
+        </p>
+        <div class="hero-actions reveal reveal-delay-4">
+          <a href="#formulario" class="btn btn-primary btn-xl scroll-to-form">
+            Quero garantir minha vaga
+            <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#metodo" class="btn btn-ghost btn-lg">
+            Conhecer o método
+          </a>
+        </div>
+      </div>
+
+  </div>
+
+  <!-- MARQUEE — Faixa contínua animada com todas as micro informações -->
+  <div class="marquee" aria-label="Diferenciais e informações da Escola de Gerentes" role="marquee">
+    <div class="marquee-track" aria-hidden="false">
+      <!-- Conteúdo: duplicado para loop seamless -->
+      <span class="marquee-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Programa fechado · Máximo de 15 participantes
+      </span>
+      <span class="marquee-sep" aria-hidden="true">◆</span>
+      <span class="marquee-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+        Resposta em até 24 horas
+      </span>
+      <span class="marquee-sep" aria-hidden="true">◆</span>
+      <span class="marquee-item">Caos operacional</span>
+      <span class="marquee-sep" aria-hidden="true">◆</span>
+      <span class="marquee-item accent">→ Sintropia</span>
+      <span class="marquee-sep" aria-hidden="true">◆</span>
+      <span class="marquee-item">Equilíbrio · resultado</span>
+      <span class="marquee-sep" aria-hidden="true">◆</span>
+      <span class="marquee-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        25 anos de hotelaria
+      </span>
+      <span class="marquee-sep" aria-hidden="true">◆</span>
+      <span class="marquee-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Método sintrópico próprio
+      </span>
+      <span class="marquee-sep" aria-hidden="true">◆</span>
+      <span class="marquee-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+        Turmas fechadas · 15 vagas
+      </span>
+      <span class="marquee-sep" aria-hidden="true">◆</span>
+      <span class="marquee-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        Foco 100% em hotelaria
+      </span>
+      <span class="marquee-sep" aria-hidden="true">◆</span>
+
+      <!-- DUPLICATA para loop infinito perfeito -->
+      <span class="marquee-item" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Programa fechado · Máximo de 15 participantes
+      </span>
+      <span class="marquee-sep" aria-hidden="true">◆</span>
+      <span class="marquee-item" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+        Resposta em até 24 horas
+      </span>
+      <span class="marquee-sep" aria-hidden="true">◆</span>
+      <span class="marquee-item" aria-hidden="true">Caos operacional</span>
+      <span class="marquee-sep" aria-hidden="true">◆</span>
+      <span class="marquee-item accent" aria-hidden="true">→ Sintropia</span>
+      <span class="marquee-sep" aria-hidden="true">◆</span>
+      <span class="marquee-item" aria-hidden="true">Equilíbrio · resultado</span>
+      <span class="marquee-sep" aria-hidden="true">◆</span>
+      <span class="marquee-item" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        25 anos de hotelaria
+      </span>
+      <span class="marquee-sep" aria-hidden="true">◆</span>
+      <span class="marquee-item" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Método sintrópico próprio
+      </span>
+      <span class="marquee-sep" aria-hidden="true">◆</span>
+      <span class="marquee-item" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+        Turmas fechadas · 15 vagas
+      </span>
+      <span class="marquee-sep" aria-hidden="true">◆</span>
+      <span class="marquee-item" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        Foco 100% em hotelaria
+      </span>
+      <span class="marquee-sep" aria-hidden="true">◆</span>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     PROBLEMA — Identificação para o GERENTE e DONO
+     ================================================================= -->
+<section class="problem" aria-labelledby="problem-title">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">→ O Problema</span>
+      <h2 id="problem-title">Hotelaria não perdoa <span class="gradient-text">liderança fraca</span></h2>
+      <p class="section-description">E o hóspede percebe — mesmo que não diga nada.</p>
+    </div>
+
+    <div class="problem-grid">
+      <article class="problem-card reveal">
+        <div class="problem-card-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 11l-3 3-3-3"/></svg>
+        </div>
+        <span class="target-label">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>
+          Para o gerente
+        </span>
+        <h3>Você foi promovido.<br>Mas ninguém te preparou.</h3>
+        <p>Acontece o tempo todo dentro dos hotéis.</p>
+        <p>O melhor recepcionista vira gerente. O mais comprometido da governança assume a supervisão. O funcionário de confiança é colocado no comando.</p>
+        <p><strong style="color:var(--text-primary)">Mas confiança não é formação.</strong> E ser bom no operacional não significa saber liderar.</p>
+        <ul class="problem-list">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            A equipe não segue orientação com consistência.
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Você sente que não tem autoridade de verdade.
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Os resultados sobem e descem sem você entender por quê.
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Cada dia é uma nova crise pra resolver.
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            No fim da semana, trabalhou muito mas avançou pouco.
+          </li>
+        </ul>
+        <strong class="quote-strong">Isso não é fraqueza. Isso é ausência de formação. E não é culpa sua.</strong>
+      </article>
+
+      <article class="problem-card reveal reveal-delay-1">
+        <div class="problem-card-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2h-3a2 2 0 01-2-2v-4h-4v4a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        </div>
+        <span class="target-label">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>
+          Para o dono do hotel
+        </span>
+        <h3>Você tem um bom hotel.<br>Mas carrega tudo nas costas.</h3>
+        <p>Você sabe como funciona.</p>
+        <p>Quando o gerente não está preparado, os problemas chegam até você. As decisões dependem de você. A equipe olha pra você. E o resultado oscila — mesmo você fazendo tudo certo.</p>
+        <ul class="problem-list">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Não é a estrutura do hotel.
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Não é a localização.
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Não é a economia.
+          </li>
+        </ul>
+        <p>É que liderança mal formada cria uma dependência silenciosa que engessa o crescimento do negócio.</p>
+        <strong class="quote-strong">Um hotel só cresce até o nível de maturidade de quem lidera.</strong>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     SOLUÇÃO
+     ================================================================= -->
+<section class="solution" aria-labelledby="solution-title">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">→ A Solução</span>
+      <h2 id="solution-title">Apresentando a <span class="gradient-text">Escola de Gerentes de Hotelaria</span></h2>
+    </div>
+
+    <div class="solution-intro">
+      <div class="solution-text reveal">
+        <p><strong style="color:var(--text-primary)">Não é um curso online com videoaulas genéricas.</strong></p>
+        <p>É uma formação fechada, com no máximo 15 participantes por turma, construída 100% dentro da realidade de quem opera hotel todos os dias.</p>
+        <p>Aqui, você não vai aprender teoria de livro. Vai aprender o que funciona quando o hóspede reclama no check-in, quando a equipe chega pela metade, quando o padrão cai num feriado movimentado.</p>
+        <p><strong style="color:var(--accent-cyan)">Porque liderança real se aprende em contexto real.</strong></p>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div class="outcomes-card" style="margin-bottom:var(--space-5)">
+          <h4>Ao final da formação · Para o gerente</h4>
+          <ul class="outcomes-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+              <span><strong>Sabe exatamente</strong> qual é o seu papel.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+              <span><strong>Toma decisões com clareza</strong>, mesmo sob pressão.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+              <span><strong>Lidera com autoridade</strong> sem precisar ser autoritário.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+              <span><strong>Constrói rotina gerencial</strong> que sustenta resultado.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+              <span><strong>Sai do operacional</strong> e assume o lugar de gestor de verdade.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="outcomes-card">
+          <h4>Para o dono</h4>
+          <ul class="outcomes-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+              <span>O gerente funciona. <strong>A operação funciona.</strong> O resultado aparece.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+              <span>Você para de ser <strong>o bombeiro do próprio hotel</strong>.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     AUTORIDADE — Fábio Cardoso
+     ================================================================= -->
+<section class="authority" aria-labelledby="authority-title">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">→ Quem está por trás</span>
+      <h2 id="authority-title">Quem vai te conduzir<br>nessa <span class="gradient-text">jornada</span></h2>
+    </div>
+
+    <div class="authority-grid">
+      <div class="authority-portrait reveal">
+        <div class="portrait-content">
+          <div class="portrait-photo">
+            <img src="images/fabio-sentado.png" alt="Fábio Cardoso, Conselheiro Empresarial e Especialista em Formação de Líderes na Hotelaria" loading="lazy" decoding="async">
+          </div>
+          <div>
+            <div class="portrait-name">Fábio Cardoso</div>
+            <div class="portrait-role">Conselheiro Empresarial · Especialista em Formação de Líderes</div>
+          </div>
+          <div class="portrait-credential">
+            <span class="portrait-credential-num">25 anos</span>
+            <span class="portrait-credential-sep">·</span>
+            <span class="portrait-credential-text">vividos dentro da operação hoteleira</span>
+          </div>
+          <blockquote class="portrait-quote">
+            "Eu não vou te ensinar o que li.<br>
+            Vou te ensinar <em>o que vivi</em>."
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="authority-text reveal reveal-delay-1">
+        <p><strong style="color:var(--text-primary)">Eu comecei como mensageiro.</strong></p>
+        <p>Não como gerente. Não como consultor. Como mensageiro.</p>
+        <p>Ao longo de 25 anos dentro da hotelaria, passei por todas as áreas — da base ao comando. Vi de perto o que faz um hotel funcionar e o que faz uma equipe afundar.</p>
+        <p>Quando cheguei à posição de gerente geral, entendi algo que mudou tudo:</p>
+        <strong class="authority-pull">O maior problema dos hotéis não é a operação. É a liderança mal formada.</strong>
+        <p>Hoje, como Conselheiro Empresarial, ajudo hotéis independentes, redes familiares e grupos de médio porte a desenvolverem maturidade organizacional — aquela que gera resultado e permanece.</p>
+        <p>Criei o <strong style="color:var(--accent-cyan)">Método Sintrópico de Gestão Empresarial</strong>: uma abordagem que une propósito e resultado, formando líderes que organizam, estruturam e fazem o negócio prosperar com consistência — não em ciclos de altos e baixos.</p>
+        <p><strong style="color:var(--text-primary)">Eu não vou te ensinar o que li. Vou te ensinar o que vivi.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     MÉTODO SINTRÓPICO
+     ================================================================= -->
+<section class="method" id="metodo" aria-labelledby="method-title">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">→ O Método</span>
+      <h2 id="method-title">O Método Sintrópico<br>aplicado à <span class="gradient-text">hotelaria</span></h2>
+      <p class="section-description">Uma abordagem que integra propósito e resultado. Formação que enraíza e produz frutos.</p>
+    </div>
+
+    <div class="method-grid">
+      <div class="method-text reveal">
+        <p>Assim como uma árvore precisa de <strong>raízes profundas</strong> para dar frutos consistentes, uma liderança precisa de base sólida para sustentar resultado.</p>
+        <p>O Método Sintrópico parte dessa premissa:</p>
+        <p><strong style="color:var(--accent-cyan)">Quando a raiz é fraca, o fruto não sustenta.<br>Quando a raiz é forte, o crescimento é inevitável.</strong></p>
+        <p>Na prática, isso significa que antes de dar ferramentas, desenvolvemos a mentalidade. Antes de entregar técnica, construímos o posicionamento do líder.</p>
+        <p><strong style="color:var(--text-primary)">Porque gerente sem mentalidade usa técnica errada.<br>E gerente com mentalidade certa aprende qualquer técnica.</strong></p>
+      </div>
+
+      <div class="method-tree-canvas reveal reveal-delay-2">
+
+        <!-- Imagem da árvore (grande, ao centro/background) -->
+        <div class="tree-art" aria-hidden="true">
+          <img class="tree-art-img" src="images/arvore-01.svg" alt="" loading="lazy" decoding="async">
+          <div class="tree-art-label">
+            <span class="tree-art-label-main">Hotelaria</span>
+            <span class="tree-art-label-main">Viva</span>
+          </div>
+        </div>
+
+        <!-- FRUTOS (6) — distribuídos no topo/lados da copa -->
+        <div class="tree-group tree-group-frutos">
+          <span class="tree-eyebrow tree-eyebrow-top">→ Frutos · Resultados</span>
+          <span class="tree-tag tree-tag-fruto pos-f1">Equipe Alinhada</span>
+          <span class="tree-tag tree-tag-fruto pos-f2">Padrão Sustentado</span>
+          <span class="tree-tag tree-tag-fruto pos-f3">Decisões com Segurança</span>
+          <span class="tree-tag tree-tag-fruto pos-f4">Operação Consistente</span>
+          <span class="tree-tag tree-tag-fruto pos-f5">Crescimento Previsível</span>
+          <span class="tree-tag tree-tag-fruto pos-f6">Legado</span>
+        </div>
+
+        <!-- GALHOS (5) — distribuídos pela copa (pilares do método) -->
+        <div class="tree-group tree-group-galhos">
+          <span class="tree-tag tree-tag-galho pos-g1">Gestão de Equipes</span>
+          <span class="tree-tag tree-tag-galho pos-g2">Padrão Operacional</span>
+          <span class="tree-tag tree-tag-galho pos-g3">Liderança Gerencial</span>
+          <span class="tree-tag tree-tag-galho pos-g4">Tomada de Decisão</span>
+          <span class="tree-tag tree-tag-galho pos-g5">Resultados &amp; Performance</span>
+        </div>
+
+        <!-- RAÍZES (6) — distribuídas na base (fundamentos da mentalidade) -->
+        <div class="tree-group tree-group-raizes">
+          <span class="tree-tag tree-tag-raiz pos-r1">Consciência Gerencial</span>
+          <span class="tree-tag tree-tag-raiz pos-r2">Realidade Hoteleira</span>
+          <span class="tree-tag tree-tag-raiz pos-r3">Propósito Claro</span>
+          <span class="tree-tag tree-tag-raiz pos-r4">Mentalidade Sintrópica</span>
+          <span class="tree-tag tree-tag-raiz pos-r5">Maturidade Profissional</span>
+          <span class="tree-tag tree-tag-raiz pos-r6">Posicionamento de Líder</span>
+          <span class="tree-eyebrow tree-eyebrow-bottom">→ Raízes · Mentalidade</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     5 PILARES — Diagrama orbital animado
+     ================================================================= -->
+<section class="pillars" id="pilares" aria-labelledby="pillars-title">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">→ Os 5 Pilares</span>
+      <h2 id="pillars-title">Os 5 Pilares da <span class="gradient-text">Liderança Hoteleira</span></h2>
+      <p class="section-description">Cinco frentes interligadas que transformam um gerente improvisado em líder que sustenta resultado.</p>
+    </div>
+
+    <div class="pillars-stage">
+      <!-- SVG: órbita, linhas de conexão e pontos pulsantes -->
+      <svg class="pillars-bg" viewBox="0 0 1100 760" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <radialGradient id="pillarsCore" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#4ABCEF" stop-opacity=".35"/>
+            <stop offset="60%" stop-color="#4ABCEF" stop-opacity=".08"/>
+            <stop offset="100%" stop-color="#4ABCEF" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Halo central -->
+        <circle cx="550" cy="380" r="220" fill="url(#pillarsCore)"/>
+
+        <!-- Órbita externa estática -->
+        <circle class="orbit-outer" cx="550" cy="380" r="300"/>
+        <!-- Órbita rotativa interna (anel decorativo) -->
+        <circle class="orbit-rotating" cx="550" cy="380" r="280"/>
+        <!-- Órbita interna -->
+        <circle class="orbit-outer" cx="550" cy="380" r="180"/>
+
+        <!-- Linhas de conexão do centro para cada pilar -->
+        <line class="conn-line l1" x1="550" y1="380" x2="550" y2="100"/>
+        <line class="conn-line l2" x1="550" y1="380" x2="816" y2="288"/>
+        <line class="conn-line l3" x1="550" y1="380" x2="725" y2="610"/>
+        <line class="conn-line l4" x1="550" y1="380" x2="375" y2="610"/>
+        <line class="conn-line l5" x1="550" y1="380" x2="284" y2="288"/>
+
+        <!-- Pontos pulsantes na intersecção das linhas com o anel interno -->
+        <circle class="orbit-dot d1" cx="550" cy="200" r="4"/>
+        <circle class="orbit-dot d2" cx="721" cy="321" r="4"/>
+        <circle class="orbit-dot d3" cx="656" cy="528" r="4"/>
+        <circle class="orbit-dot d4" cx="444" cy="528" r="4"/>
+        <circle class="orbit-dot d5" cx="379" cy="321" r="4"/>
+      </svg>
+
+      <!-- Centro do diagrama -->
+      <div class="pillars-core">
+        <span class="pillars-core-label">Formação prática</span>
+        <h3>Liderança<br><span class="gradient-text">Hoteleira</span></h3>
+        <p>Para líderes que precisam organizar equipes, elevar padrões e sustentar resultados — sem depender do dono.</p>
+      </div>
+
+      <!-- Pilar 01 — Topo -->
+      <article class="pillar-item p1">
+        <div class="pillar-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="7" r="3.5"/>
+            <path d="M5 21v-1a7 7 0 0114 0v1"/>
+            <path d="M8 14h8"/>
+          </svg>
+        </div>
+        <div class="pillar-text">
+          <span class="pillar-num">01</span>
+          <h4>Liderança Gerencial</h4>
+          <p>Postura, autoridade e clareza. Lidere a equipe sem precisar gritar para ser ouvido.</p>
+        </div>
+      </article>
+
+      <!-- Pilar 02 — Direita-superior -->
+      <article class="pillar-item p2">
+        <div class="pillar-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="9" cy="8" r="3"/>
+            <circle cx="17" cy="9" r="2.5"/>
+            <path d="M3 19v-1a5 5 0 0110 0v1"/>
+            <path d="M14 19v-1a4 4 0 016-3.46"/>
+          </svg>
+        </div>
+        <div class="pillar-text">
+          <span class="pillar-num">02</span>
+          <h4>Gestão de Equipes</h4>
+          <p>Pessoas alinhadas, comunicação sem ruído, cultura que retém talento.</p>
+        </div>
+      </article>
+
+      <!-- Pilar 03 — Direita-inferior -->
+      <article class="pillar-item p3">
+        <div class="pillar-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="6" y="4" width="12" height="17" rx="2"/>
+            <path d="M9 3h6v3H9z"/>
+            <path d="M9 11l1.5 1.5L14 9"/>
+            <path d="M9 16h6"/>
+          </svg>
+        </div>
+        <div class="pillar-text">
+          <span class="pillar-num">03</span>
+          <h4>Padrão Operacional</h4>
+          <p>Rotinas que sustentam padrão — mesmo nos feriados, mesmo sem você presente.</p>
+        </div>
+      </article>
+
+      <!-- Pilar 04 — Esquerda-inferior -->
+      <article class="pillar-item p4">
+        <div class="pillar-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="5"/>
+            <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+            <path d="M12 3v3M17 7l2-2"/>
+          </svg>
+        </div>
+        <div class="pillar-text">
+          <span class="pillar-num">04</span>
+          <h4>Tomada de Decisão</h4>
+          <p>Maturidade para decidir com clareza — mesmo quando tudo parece estar caindo ao mesmo tempo.</p>
+        </div>
+      </article>
+
+      <!-- Pilar 05 — Esquerda-superior -->
+      <article class="pillar-item p5">
+        <div class="pillar-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 20V10M10 20V6M16 20v-8M22 20v-4"/>
+            <path d="M4 20h18"/>
+            <path d="M14 4l3-3 3 3-3 3z" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div class="pillar-text">
+          <span class="pillar-num">05</span>
+          <h4>Resultados e Performance</h4>
+          <p>Liderança vira resultado: previsibilidade, produtividade e crescimento sustentável.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     MÓDULOS
+     ================================================================= -->
+<section class="modules" aria-labelledby="modules-title">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">→ Os Módulos</span>
+      <h2 id="modules-title">O que você vai aprender<br>na <span class="gradient-text">Escola de Gerentes</span></h2>
+      <p class="section-description">4 módulos. Cada um construído sobre o anterior. Formação que transforma — não apenas informa.</p>
+    </div>
+
+    <div class="modules-grid">
+      <!-- MODULE 1 -->
+      <article class="module-card reveal">
+        <div class="module-cover">
+          <img src="images/modulo-01.png" alt="Módulo 01: Consciência Gerencial — O primeiro passo para liderar com clareza" loading="lazy" decoding="async">
+        </div>
+        <div class="module-body">
+          <h4 class="visually-hidden">Módulo 01 — Consciência Gerencial</h4>
+          <p class="module-summary">O que é ser gerente de verdade na hotelaria.</p>
+          <span class="module-learn-label">Você vai aprender:</span>
+          <ul class="module-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Compreender o papel real do gerente</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Entender o que sua promoção exige</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Identificar comportamentos que travam sua liderança</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Estabelecer postura de gestor com clareza</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- MODULE 2 -->
+      <article class="module-card reveal reveal-delay-1">
+        <div class="module-cover">
+          <img src="images/modulo-02.png" alt="Módulo 02: Cultura e Liderança — Pessoas alinhadas geram experiências memoráveis" loading="lazy" decoding="async">
+        </div>
+        <div class="module-body">
+          <h4 class="visually-hidden">Módulo 02 — Cultura e Liderança</h4>
+          <p class="module-summary">Como formar e liderar uma equipe com padrão e consistência.</p>
+          <span class="module-learn-label">Você vai aprender:</span>
+          <ul class="module-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Construir cultura dentro do seu departamento</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Autoridade sem ser autoritário</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Comunicação que alinha — não cria ruído</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Reduzir conflitos e aumentar engajamento</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- MODULE 3 -->
+      <article class="module-card reveal reveal-delay-2">
+        <div class="module-cover">
+          <img src="images/modulo-03.png" alt="Módulo 03: Gestão na Prática — Processos eficientes, equipes engajadas, resultados reais" loading="lazy" decoding="async">
+        </div>
+        <div class="module-body">
+          <h4 class="visually-hidden">Módulo 03 — Gestão na Prática</h4>
+          <p class="module-summary">Rotina gerencial, indicadores e padrão operacional.</p>
+          <span class="module-learn-label">Você vai aprender:</span>
+          <ul class="module-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Rotina gerencial que funciona todos os dias</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Indicadores simples para decisões com dados</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Padrões que a equipe segue sem repetição</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Menos retrabalho, menos dependência do dono</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- MODULE 4 -->
+      <article class="module-card reveal reveal-delay-3">
+        <div class="module-cover">
+          <img src="images/modulo-04.png" alt="Módulo 04: Maturidade e Decisão — Decisões estratégicas constroem hotéis preparados para o futuro" loading="lazy" decoding="async">
+        </div>
+        <div class="module-body">
+          <h4 class="visually-hidden">Módulo 04 — Maturidade e Decisão</h4>
+          <p class="module-summary">Como pensar e agir como um líder de verdade.</p>
+          <span class="module-learn-label">Você vai aprender:</span>
+          <ul class="module-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Clareza para tomar decisões difíceis</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Lidar com pressão sem perder padrão</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Maturidade profissional que projeta credibilidade</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Posicionar-se como referência no hotel</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     PARA QUEM É
+     ================================================================= -->
+<section class="for-whom" aria-labelledby="for-whom-title">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">→ Para Quem É</span>
+      <h2 id="for-whom-title">Este programa foi feito<br>para você <span class="gradient-text">se…</span></h2>
+    </div>
+
+    <div class="for-whom-layout">
+      <div class="for-whom-photo reveal">
+        <img src="images/fabio-mentoria.png" alt="Fábio Cardoso pronto para conduzir gerentes e líderes da hotelaria na formação" loading="lazy" decoding="async">
+        <div class="for-whom-quote">
+          <span class="for-whom-quote-label">Fábio Cardoso</span>
+          <p>"Não vou te ensinar o que li.<br>Vou te ensinar o que vivi."</p>
+        </div>
+      </div>
+
+    <div class="for-whom-card reveal reveal-delay-1">
+      <ul class="for-whom-list">
+        <li class="for-whom-item">
+          <div class="for-whom-item-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <p>Você é <strong style="color:var(--text-primary)">gerente geral, subgerente ou supervisor de hotel</strong> e sente que não foi preparado para o cargo que ocupa.</p>
+        </li>
+        <li class="for-whom-item">
+          <div class="for-whom-item-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <p>Você <strong style="color:var(--text-primary)">lidera equipes de recepção, governança ou A&B</strong> e quer ter mais autoridade e menos conflito no dia a dia.</p>
+        </li>
+        <li class="for-whom-item">
+          <div class="for-whom-item-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <p>Você é um <strong style="color:var(--text-primary)">profissional em crescimento</strong> que quer assumir um cargo de liderança com a formação certa — não no improviso.</p>
+        </li>
+        <li class="for-whom-item">
+          <div class="for-whom-item-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <p>Você é <strong style="color:var(--text-primary)">dono de um hotel independente, familiar ou de rede pequena/média</strong> e quer parar de depender de tudo — e ter um gerente em quem confiar.</p>
+        </li>
+        <li class="for-whom-item" style="grid-column:1/-1">
+          <div class="for-whom-item-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <p>Você quer <strong style="color:var(--text-primary)">resultados mais consistentes, equipe mais alinhada</strong> e menos incêndios para apagar todo santo dia.</p>
+        </li>
+      </ul>
+
+      <div class="exclude-bar">
+        <p><strong>Este programa não é</strong> para quem busca teoria genérica de liderança. Aqui, tudo é construído dentro da realidade hoteleira. Se você quer algo superficial e rápido, este não é o seu lugar.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     DIFERENCIAIS
+     ================================================================= -->
+<section class="differentials" aria-labelledby="diff-title">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">→ Diferenciais</span>
+      <h2 id="diff-title">Por que a Escola de Gerentes é<br><span class="gradient-text">diferente de tudo</span> que você já viu</h2>
+    </div>
+
+    <div class="diff-grid">
+      <article class="diff-card reveal">
+        <div class="diff-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><circle cx="12" cy="13" r="2"/></svg>
+        </div>
+        <h5>Não é genérico. É hotelaria.</h5>
+        <p>Cada exemplo, cada ferramenta, cada dinâmica foi construído dentro da realidade do hotel. Não adaptamos conteúdo de gestão — criamos do zero para quem opera hotel.</p>
+      </article>
+
+      <article class="diff-card reveal reveal-delay-1">
+        <div class="diff-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h5>Não é teoria. É aplicação imediata.</h5>
+        <p>O que você aprende num módulo, você aplica no dia seguinte. Sem aguardar o "final do curso" para ver resultado.</p>
+      </article>
+
+      <article class="diff-card reveal reveal-delay-2">
+        <div class="diff-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h5>Não é técnica. É mentalidade.</h5>
+        <p>Ensinamos como o gerente precisa pensar antes de ensinar o que precisa fazer. Postura de liderança não se adquire com checklist — se constrói.</p>
+      </article>
+
+      <article class="diff-card reveal reveal-delay-3">
+        <div class="diff-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h5>Turma fechada. Formação profunda.</h5>
+        <p>Máximo de 15 participantes por turma. Não é para todo mundo. É para quem quer transformação real — não mais um certificado para colocar no currículo.</p>
+      </article>
+
+      <article class="diff-card reveal reveal-delay-4">
+        <div class="diff-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h5>Formado por quem viveu cada andar do hotel.</h5>
+        <p>Fábio Cardoso não aprendeu hotelaria estudando. Aprendeu vivendo — da base ao comando. <strong style="color:var(--accent-cyan)">25 anos de operação real dentro do método.</strong></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     PRICING — Investimento e Stack de Valor
+     ================================================================= -->
+<section class="pricing" id="investimento" aria-labelledby="pricing-title">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">→ O Investimento</span>
+      <h2 id="pricing-title">Pacote completo.<br><span class="gradient-text">Preço de oportunidade</span>.</h2>
+      <p class="section-description">Tudo que você recebe vale 2x o que vai pagar — porque o objetivo aqui é formar líderes, não vender curso.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <!-- COLUNA ESQUERDA — O que está incluso -->
+      <div class="pricing-card pricing-included reveal">
+        <h3>Tudo que está <span class="gradient-text">incluso</span><br>no treinamento</h3>
+
+        <ul class="pricing-items">
+          <li class="pricing-item">
+            <div class="pricing-item-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="6" width="14" height="12" rx="2"/>
+                <path d="M17 10l4-2v8l-4-2z"/>
+                <circle cx="10" cy="12" r="2" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <div class="pricing-item-text">
+              <strong>3 encontros ao vivo com Fábio Cardoso</strong>
+              <p>2 horas por encontro, em grupo fechado de até 15 participantes</p>
+            </div>
+            <div class="pricing-item-value">R$ 497</div>
+          </li>
+
+          <li class="pricing-item">
+            <div class="pricing-item-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="5" y="3" width="14" height="18" rx="2"/>
+                <path d="M9 7h6M9 11h6M9 15h4"/>
+              </svg>
+            </div>
+            <div class="pricing-item-text">
+              <strong>Exercícios aplicáveis no seu hotel</strong>
+              <p>Atividades que você implementa na primeira semana — não no fim do curso</p>
+            </div>
+            <div class="pricing-item-value">R$ 197</div>
+          </li>
+
+          <li class="pricing-item">
+            <div class="pricing-item-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <path d="M14 2v6h6M9 14h6M9 18h4"/>
+              </svg>
+            </div>
+            <div class="pricing-item-text">
+              <strong>Materiais, templates e ferramentas</strong>
+              <p>Checklists, modelos e guias práticos prontos para usar na operação</p>
+            </div>
+            <div class="pricing-item-value">R$ 147</div>
+          </li>
+
+          <li class="pricing-item">
+            <div class="pricing-item-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="9" cy="8" r="3"/>
+                <circle cx="17" cy="9" r="2.5"/>
+                <path d="M3 19v-1a5 5 0 0110 0v1"/>
+                <path d="M14 19v-1a4 4 0 016-3.46"/>
+              </svg>
+            </div>
+            <div class="pricing-item-text">
+              <strong>Grupo exclusivo de líderes da hotelaria</strong>
+              <p>Rede fechada com gerentes e donos para troca de experiência contínua</p>
+            </div>
+            <div class="pricing-item-value">R$ 97</div>
+          </li>
+
+          <li class="pricing-item">
+            <div class="pricing-item-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 20V10M10 20V4M16 20v-8M22 20v-4"/>
+                <path d="M4 20h18"/>
+              </svg>
+            </div>
+            <div class="pricing-item-text">
+              <strong>Diagnóstico de Maturidade Gerencial</strong>
+              <p>Ferramenta exclusiva do Método Sintrópico — descubra seu estágio real de liderança</p>
+            </div>
+            <div class="pricing-item-value">R$ 147</div>
+          </li>
+
+          <li class="pricing-item">
+            <div class="pricing-item-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="9" r="6"/>
+                <path d="M8 14l-2 7 6-4 6 4-2-7"/>
+              </svg>
+            </div>
+            <div class="pricing-item-text">
+              <strong>Certificado de conclusão reconhecido</strong>
+              <p>Comprovante formal da sua formação como gestor de hotelaria</p>
+            </div>
+            <div class="pricing-item-value">R$ 97</div>
+          </li>
+        </ul>
+
+        <div class="pricing-total">
+          <div class="pricing-total-label">
+            <strong>Valor total</strong>
+            <small>Se você comprasse tudo isso separadamente</small>
+          </div>
+          <div class="pricing-total-value">R$ 1.182</div>
+        </div>
+      </div>
+
+      <!-- COLUNA DIREITA — Oferta -->
+      <div class="pricing-card pricing-offer reveal reveal-delay-1">
+        <div class="pricing-fabio">
+          <img src="images/fabio-bracos-cruzados.png" alt="Fábio Cardoso" loading="lazy" decoding="async">
+          <div class="pricing-fabio-text">
+            <strong>Fábio Cardoso</strong>
+            <small>Conselheiro · 25 anos em hotelaria</small>
+          </div>
+        </div>
+
+        <h3>O investimento desse treinamento é <span class="gradient-text">nada comparado</span> a tudo que você recebe.</h3>
+
+        <div class="pricing-divider" aria-hidden="true"></div>
+
+        <span class="pricing-label">Por apenas</span>
+
+        <div class="pricing-amount" aria-label="R$ 597 reais">
+          <span class="currency">R$</span><span class="pricing-amount-number" data-target="597">0</span><span class="cents">,00</span>
+        </div>
+
+        <span class="pricing-payment">À vista</span>
+        <p class="pricing-installments">ou em até <strong>12x de R$ 59,70</strong> no cartão</p>
+
+        <a href="#formulario" class="btn btn-primary btn-xl pricing-cta pulse scroll-to-form">
+          Quero garantir minha vaga agora
+          <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+
+        <div class="pricing-badges">
+          <div class="pricing-badge">
+            <div class="pricing-badge-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 5v7c0 5 3.5 9 8 10 4.5-1 8-5 8-10V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <strong>7 dias de garantia</strong>
+            <small>Satisfação ou dinheiro de volta</small>
+          </div>
+
+          <div class="pricing-badge">
+            <div class="pricing-badge-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+            </div>
+            <strong>Acesso exclusivo</strong>
+            <small>Conteúdo aplicado à hotelaria</small>
+          </div>
+
+          <div class="pricing-badge">
+            <div class="pricing-badge-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+            </div>
+            <strong>Aplicação imediata</strong>
+            <small>Ferramentas para o dia seguinte</small>
+          </div>
+
+          <div class="pricing-badge">
+            <div class="pricing-badge-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 7 6-4 6 4-2-7"/></svg>
+            </div>
+            <strong>Certificado incluso</strong>
+            <small>Reconhecimento da formação</small>
+          </div>
+        </div>
+
+        <p class="pricing-footer-text">Formação prática para líderes que querem transformar equipes, elevar o padrão e gerar resultados na hotelaria.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     PROVA SOCIAL
+     ================================================================= -->
+<section class="testimonials" aria-labelledby="testimonials-title">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">→ Depoimentos</span>
+      <h2 id="testimonials-title">Quem viveu, <span class="gradient-text">comprovou</span></h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <article class="testimonial-card reveal">
+        <svg class="testimonial-quote-icon" width="48" height="48" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 21c0-4.97 4.03-9 9-9V8c-6.08 0-11 4.93-11 11h2zm10 0c0-4.97 4.03-9 9-9V8c-6.08 0-11 4.93-11 11h2z"/></svg>
+        <div class="testimonial-stars" aria-label="5 estrelas">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"Eu levei 3 anos tentando entender por que minha equipe não me respeitava como liderança. Em 4 semanas dentro da Escola de Gerentes, entendi o que estava errado — e o que precisava mudar em mim."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">M</div>
+          <div>
+            <div class="testimonial-name">Gerente Geral</div>
+            <div class="testimonial-role">Hotel Independente · Sul do Brasil</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card reveal reveal-delay-1">
+        <svg class="testimonial-quote-icon" width="48" height="48" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 21c0-4.97 4.03-9 9-9V8c-6.08 0-11 4.93-11 11h2zm10 0c0-4.97 4.03-9 9-9V8c-6.08 0-11 4.93-11 11h2z"/></svg>
+        <div class="testimonial-stars" aria-label="5 estrelas">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"Mandei meu gerente para a Escola porque não aguentava mais ser chamado para resolver tudo. Dois meses depois, ele tomou uma decisão difícil com a equipe sem me consultar. Tomou certo. Foi a primeira vez em anos."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">R</div>
+          <div>
+            <div class="testimonial-name">Proprietário de Hotel</div>
+            <div class="testimonial-role">Rede Familiar · Região Sudeste</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card reveal reveal-delay-2">
+        <svg class="testimonial-quote-icon" width="48" height="48" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 21c0-4.97 4.03-9 9-9V8c-6.08 0-11 4.93-11 11h2zm10 0c0-4.97 4.03-9 9-9V8c-6.08 0-11 4.93-11 11h2z"/></svg>
+        <div class="testimonial-stars" aria-label="5 estrelas">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"Antes da formação, minha equipe era boa. Mas dependia de mim para tudo. Hoje, eles sabem o que fazer, como fazer e por que fazer. O padrão não cai mais quando saio do hotel."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">A</div>
+          <div>
+            <div class="testimonial-name">Subgerente</div>
+            <div class="testimonial-role">Hotel Boutique · Litoral</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     ESCASSEZ
+     ================================================================= -->
+<section class="scarcity" aria-labelledby="scarcity-title">
+  <div class="container">
+    <div class="scarcity-card reveal">
+      <div class="scarcity-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      </div>
+      <span class="eyebrow">→ Vagas disponíveis</span>
+      <h3 id="scarcity-title">Vagas limitadas por uma razão</h3>
+      <p>A Escola de Gerentes não é um curso em massa. Cada turma tem, no máximo, <strong style="color:var(--accent-cyan)">15 participantes</strong>.</p>
+      <p>Essa escolha é intencional. Formação profunda exige espaço — para dúvida, para aplicação, para troca real.</p>
+      <p>Quando as 15 vagas da turma forem preenchidas, as inscrições são encerradas. <strong style="color:var(--text-primary)">Sem lista de espera garantida. Sem promessa de próxima turma imediata.</strong></p>
+      <p style="font-style:italic;color:var(--text-primary)">Se você está aqui, é porque algo chamou sua atenção. Não deixe esse momento passar.</p>
+      <div class="scarcity-counter">
+        Turma atual: <strong>vagas abertas</strong> · próxima turma em formação
+      </div>
+      <div style="margin-top:var(--space-6)">
+        <a href="#formulario" class="btn btn-primary btn-xl scroll-to-form">
+          Garantir minha vaga na próxima turma
+          <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     FORMULÁRIO
+     ================================================================= -->
+<section class="form-section" id="formulario" aria-labelledby="form-title">
+  <div class="container">
+    <div class="form-grid">
+      <div class="form-intro reveal">
+        <span class="eyebrow">→ Garanta sua vaga</span>
+        <h2 id="form-title">Preencha o formulário e<br><span class="gradient-text">dê o primeiro passo</span></h2>
+        <p>Nossa equipe vai entrar em contato para apresentar todos os detalhes da próxima turma e verificar se o programa é o fit certo para você.</p>
+
+        <ul class="form-trust">
+          <li class="form-trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            Resposta em até <strong>24 horas</strong>
+          </li>
+          <li class="form-trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            Sem compromisso financeiro
+          </li>
+          <li class="form-trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            Sem spam. Apenas uma conversa.
+          </li>
+          <li class="form-trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            Dados protegidos · LGPD
+          </li>
+        </ul>
+      </div>
+
+      <div class="form-card reveal reveal-delay-1">
+        <div class="form-card-header">
+          <h3>Garanta sua vaga na próxima turma</h3>
+          <p>Programa fechado · Máximo de 15 participantes por turma</p>
+        </div>
+
+        <form id="conversionForm" novalidate>
+          <div class="field">
+            <label class="field-label" for="nome">Nome completo <span class="required">*</span></label>
+            <input class="input" type="text" id="nome" name="nome" placeholder="Como podemos te chamar?" required autocomplete="name" minlength="3">
+            <div class="field-error">Por favor, informe seu nome completo.</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="whatsapp">WhatsApp <span class="required">*</span></label>
+            <input class="input" type="tel" id="whatsapp" name="whatsapp" placeholder="(00) 00000-0000" required autocomplete="tel" inputmode="tel">
+            <div class="field-helper">Usaremos para entrar em contato com você.</div>
+            <div class="field-error">Informe um WhatsApp válido com DDD.</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="empresa">Empresa / Nome do Hotel <span class="required">*</span></label>
+            <input class="input" type="text" id="empresa" name="empresa" placeholder="Nome do hotel ou rede" required autocomplete="organization">
+            <div class="field-error">Informe o nome da sua empresa ou hotel.</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="email">E-mail <span class="required">*</span></label>
+            <input class="input" type="email" id="email" name="email" placeholder="seu@email.com" required autocomplete="email" inputmode="email">
+            <div class="field-error">Informe um e-mail válido.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-xl btn-block">
+            → Quero garantir minha vaga
+          </button>
+
+          <p class="field-helper" style="text-align:center;margin-top:var(--space-4)">
+            Entraremos em contato em até 24 horas.<br>
+            Sem spam. Sem compromisso. Apenas uma conversa.
+          </p>
+        </form>
+
+        <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+          <div class="form-success-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h4>Inscrição recebida com sucesso!</h4>
+          <p>Nossa equipe entrará em contato pelo WhatsApp em até 24 horas para apresentar os detalhes da próxima turma.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     FAQ
+     ================================================================= -->
+<section class="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">→ Perguntas Frequentes</span>
+      <h2 id="faq-title">Ainda tem <span class="gradient-text">dúvidas?</span></h2>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item reveal">
+        <summary class="faq-question">
+          Isso funciona para gerentes que nunca tiveram formação?
+          <span class="faq-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <div class="faq-answer">
+          <p>Sim — e foi exatamente para esse perfil que a Escola foi criada. A maior parte dos gerentes de hotel foi promovida sem formação estruturada. O programa parte do zero e constrói a mentalidade antes de qualquer técnica.</p>
+          <p>Se você está chegando sem base formal, você chegou no lugar certo.</p>
+        </div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary class="faq-question">
+          E se eu for dono e quiser inscrever meu gerente?
+          <span class="faq-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <div class="faq-answer">
+          <p>Absolutamente. Muitos donos de hotel indicam seus gerentes para a Escola justamente porque percebem a necessidade antes do próprio gerente.</p>
+          <p>Ao preencher o formulário, mencione que você é o proprietário e que deseja inscrever alguém da sua equipe — vamos adaptar a conversa.</p>
+        </div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary class="faq-question">
+          O conteúdo é realmente focado em hotelaria ou é gestão genérica?
+          <span class="faq-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <div class="faq-answer">
+          <p>100% hotelaria. Não adaptamos conteúdo de outros setores. Cada módulo, cada ferramenta e cada exemplo foram construídos dentro da realidade de quem opera hotel.</p>
+          <p>Se você já fez treinamentos genéricos de liderança e sentiu que não se aplicavam, aqui vai ser diferente.</p>
+        </div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary class="faq-question">
+          Qual é a carga horária e como funciona o acesso?
+          <span class="faq-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <div class="faq-answer">
+          <p>Os detalhes de formato, datas e carga horária da próxima turma são apresentados durante a conversa com nossa equipe após o preenchimento do formulário.</p>
+          <p>O programa foi desenhado para ser compatível com a rotina de quem gerencia hotel — que sabemos que não é simples.</p>
+        </div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary class="faq-question">
+          Com apenas 15 vagas, como sei se ainda há lugar?
+          <span class="faq-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <div class="faq-answer">
+          <p>Ao preencher o formulário, nossa equipe vai confirmar a disponibilidade de vagas e te dar todas as informações antes de qualquer decisão. Se a turma já estiver completa, você será informado com antecedência.</p>
+        </div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary class="faq-question">
+          Quem é Fábio Cardoso e por que confiar nele?
+          <span class="faq-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <div class="faq-answer">
+          <p>Fábio é Conselheiro Empresarial com 25 anos de experiência dentro da hotelaria. Começou como mensageiro e chegou a gerente geral — ou seja, ele viveu cada etapa da jornada que você está percorrendo.</p>
+          <p>Hoje forma líderes com o Método Sintrópico, desenvolvido a partir dessa experiência. O que ele ensina não veio de livro. Veio da operação real.</p>
+        </div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary class="faq-question">
+          Há algum risco em preencher o formulário?
+          <span class="faq-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <div class="faq-answer">
+          <p>Nenhum. O formulário é o primeiro passo para uma conversa. Sem compromisso, sem cobrança imediata, sem spam.</p>
+          <p>Nossa equipe vai entrar em contato para apresentar o programa e tirar todas as suas dúvidas antes de qualquer decisão.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     CTA FINAL
+     ================================================================= -->
+<section class="final-cta" aria-labelledby="final-cta-title">
+  <div class="container">
+    <div class="final-cta-layout reveal">
+      <div class="final-cta-photo">
+        <img src="images/fabio-conselheiro.png" alt="Fábio Cardoso convidando para a Escola de Gerentes de Hotelaria" loading="lazy" decoding="async">
+      </div>
+      <div class="final-cta-text">
+        <span class="eyebrow">→ Hora de decidir</span>
+        <h2 id="final-cta-title">Seu hotel tem futuro.<br>Mas ele começa com <span class="gradient-text">quem lidera</span>.</h2>
+        <p>Um hotel só cresce até o nível de maturidade de quem está no comando.</p>
+        <p>Se você quer uma operação mais sólida, uma equipe mais alinhada e resultados que não dependem de você estar presente em tudo — a formação é o caminho.</p>
+        <p style="font-family:var(--font-display);font-weight:var(--fw-semi);font-size:var(--fs-lg);color:var(--text-primary);margin-top:var(--space-4)">Não improvise mais.</p>
+
+        <div class="final-cta-actions">
+          <a href="#formulario" class="btn btn-primary btn-xl scroll-to-form">
+            Quero garantir minha vaga
+            <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <p class="final-cta-micro">Vagas limitadas a 15 participantes por turma. Nossa equipe retorna em até 24 horas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =================================================================
+     FOOTER
+     ================================================================= -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#top" aria-label="Fábio Cardoso — Hotelaria Viva" style="display:inline-block">
+          <img class="footer-logo" src="images/Logo-fabio-01.svg" alt="Fábio Cardoso · Hotelaria Viva" loading="lazy" decoding="async">
+        </a>
+        <p style="margin-top:var(--space-3)">Escola de Gerentes de Hotelaria · Formação fechada para gerentes, supervisores e donos de hotel que querem transformar liderança fraca em operação consistente.</p>
+      </div>
+
+      <div class="footer-col">
+        <h6>Programa</h6>
+        <ul>
+          <li><a href="#metodo">O método sintrópico</a></li>
+          <li><a href="#metodo">4 módulos</a></li>
+          <li><a href="#formulario">Garantir vaga</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h6>Contato</h6>
+        <ul>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+            Resposta em 24h pelo WhatsApp
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Programa nacional · Online
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Turmas com 15 vagas
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Escola de Gerentes de Hotelaria · Fábio Cardoso. Todos os direitos reservados.</div>
+      <div class="footer-credit">Criação e Desenvolvimento: Media Gateway © 2026 Todos os direitos reservados.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- =================================================================
+     JAVASCRIPT — Animações scroll, formulário e interações
+     ================================================================= -->
+<script>
+(function(){
+  'use strict';
+
+  // ===== Reveal on scroll (IntersectionObserver) =====
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // ===== Smooth scroll for anchor links =====
+  document.querySelectorAll('a[href^="#"]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var href = this.getAttribute('href');
+      if(href === '#' || href.length < 2) return;
+      var target = document.querySelector(href);
+      if(target){
+        e.preventDefault();
+        var offset = 16;
+        var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+        // Focus para acessibilidade
+        setTimeout(function(){
+          var focusable = target.querySelector('input,button,a,[tabindex]');
+          if(focusable && href === '#formulario'){
+            focusable.focus({ preventScroll: true });
+          }
+        }, 700);
+      }
+    });
+  });
+
+  // ===== Mask: WhatsApp phone =====
+  var phoneInput = document.getElementById('whatsapp');
+  if(phoneInput){
+    phoneInput.addEventListener('input', function(e){
+      var v = this.value.replace(/\D/g, '').slice(0,11);
+      var f = '';
+      if(v.length === 0){ f = ''; }
+      else if(v.length <= 2){ f = '(' + v; }
+      else if(v.length <= 6){ f = '(' + v.slice(0,2) + ') ' + v.slice(2); }
+      else if(v.length <= 10){ f = '(' + v.slice(0,2) + ') ' + v.slice(2,6) + '-' + v.slice(6); }
+      else { f = '(' + v.slice(0,2) + ') ' + v.slice(2,7) + '-' + v.slice(7); }
+      this.value = f;
+    });
+  }
+
+  // ===== Form validation & submit =====
+  var form = document.getElementById('conversionForm');
+  var successBox = document.getElementById('formSuccess');
+
+  function validateEmail(s){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
+  function validatePhone(s){ var d = s.replace(/\D/g,''); return d.length >= 10 && d.length <= 11; }
+
+  function setFieldError(field, hasError){
+    if(hasError){ field.classList.add('show-error'); }
+    else { field.classList.remove('show-error'); }
+  }
+
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var ok = true;
+
+      var nome = document.getElementById('nome');
+      var whatsapp = document.getElementById('whatsapp');
+      var empresa = document.getElementById('empresa');
+      var email = document.getElementById('email');
+
+      if(!nome.value.trim() || nome.value.trim().length < 3){
+        setFieldError(nome.parentElement, true); ok = false;
+      } else { setFieldError(nome.parentElement, false); }
+
+      if(!validatePhone(whatsapp.value)){
+        setFieldError(whatsapp.parentElement, true); ok = false;
+      } else { setFieldError(whatsapp.parentElement, false); }
+
+      if(!empresa.value.trim()){
+        setFieldError(empresa.parentElement, true); ok = false;
+      } else { setFieldError(empresa.parentElement, false); }
+
+      if(!validateEmail(email.value)){
+        setFieldError(email.parentElement, true); ok = false;
+      } else { setFieldError(email.parentElement, false); }
+
+      if(!ok){
+        var firstError = form.querySelector('.field.show-error .input');
+        if(firstError) firstError.focus();
+        return;
+      }
+
+      // Simula envio — substituir por endpoint real ou integração
+      var data = {
+        nome: nome.value.trim(),
+        whatsapp: whatsapp.value.trim(),
+        empresa: empresa.value.trim(),
+        email: email.value.trim(),
+        origem: 'Landing Page — Escola de Gerentes',
+        timestamp: new Date().toISOString()
+      };
+
+      // Log para debug — substituir por chamada real (fetch/POST)
+      console.log('[Inscrição recebida]', data);
+
+      form.style.display = 'none';
+      successBox.classList.add('show');
+      successBox.focus();
+
+      // Aqui você integraria com:
+      // - fetch('/api/leads', { method:'POST', body: JSON.stringify(data) })
+      // - RD Station, ActiveCampaign, Mailchimp, Zapier, etc.
+    });
+
+    // Limpa erro ao digitar
+    form.querySelectorAll('.input').forEach(function(input){
+      input.addEventListener('input', function(){
+        setFieldError(this.parentElement, false);
+      });
+    });
+  }
+
+  // ===== Method (Árvore Sintrópica) reveal trigger =====
+  var methodSection = document.querySelector('.method');
+  if(methodSection && 'IntersectionObserver' in window){
+    var mio = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          mio.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25, rootMargin: '0px 0px -80px 0px' });
+    mio.observe(methodSection);
+  }
+
+  // ===== Pillars section reveal trigger =====
+  var pillarsSection = document.querySelector('.pillars');
+  if(pillarsSection && 'IntersectionObserver' in window){
+    var pio = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          pio.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2, rootMargin: '0px 0px -80px 0px' });
+    pio.observe(pillarsSection);
+  }
+
+  // ===== Pricing counter animation =====
+  var amountEl = document.querySelector('.pricing-amount-number');
+  if(amountEl && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var counterStarted = false;
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting && !counterStarted){
+          counterStarted = true;
+          var target = parseInt(amountEl.dataset.target, 10) || 597;
+          var duration = 1800;
+          var start = performance.now();
+          function frame(now){
+            var progress = Math.min((now - start) / duration, 1);
+            var eased = 1 - Math.pow(1 - progress, 4);
+            var current = Math.floor(eased * target);
+            amountEl.textContent = current.toString();
+            if(progress < 1) requestAnimationFrame(frame);
+            else amountEl.textContent = target.toString();
+          }
+          requestAnimationFrame(frame);
+          cio.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    cio.observe(amountEl);
+  } else if(amountEl){
+    amountEl.textContent = amountEl.dataset.target || '597';
+  }
+
+})();
+
+/* =====================================================================
+   EDIT MODE — Reposicionamento visual das labels da árvore
+   Ativa com ?edit=1 na URL (ex: index.html?edit=1)
+   ===================================================================== */
+(function(){
+  if(!/[?&]edit=1\b/.test(window.location.search)) return;
+
+  function activateEdit(){
+    var canvas = document.querySelector('.method-tree-canvas');
+    if(!canvas){ setTimeout(activateEdit, 200); return; }
+
+    // Override CSS positioning constraints for desktop layout
+    var style = document.createElement('style');
+    style.textContent = '@media(min-width:900px){.tree-tag,.tree-art-label{transition:none!important}.tree-tag::after{content:attr(data-coords);position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:10px;color:#4ABCEF;background:#000;padding:2px 6px;border-radius:4px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 200ms}.tree-tag:hover::after,.tree-tag.dragging::after{opacity:1}}';
+    document.head.appendChild(style);
+
+    var labels = document.querySelectorAll('.tree-tag');
+    var dragging = null;
+    var startX, startY, startLeft, startTop;
+    var canvasRect = null;
+
+    labels.forEach(function(el){
+      el.style.cursor = 'grab';
+      el.setAttribute('draggable', 'false');
+
+      el.addEventListener('mousedown', function(e){
+        e.preventDefault();
+        dragging = el;
+        canvasRect = canvas.getBoundingClientRect();
+        var rect = el.getBoundingClientRect();
+        startX = e.clientX;
+        startY = e.clientY;
+        startLeft = rect.left - canvasRect.left;
+        startTop = rect.top - canvasRect.top;
+        el.classList.add('dragging');
+        el.style.cursor = 'grabbing';
+        el.style.zIndex = '999';
+      });
+    });
+
+    document.addEventListener('mousemove', function(e){
+      if(!dragging) return;
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+      var newLeft = startLeft + dx;
+      var newTop = startTop + dy;
+      var leftPct = (newLeft / canvasRect.width * 100).toFixed(1);
+      var topPct = (newTop / canvasRect.height * 100).toFixed(1);
+      dragging.style.left = leftPct + '%';
+      dragging.style.top = topPct + '%';
+      dragging.style.right = 'auto';
+      dragging.style.bottom = 'auto';
+      dragging.style.transform = 'none';
+      dragging.setAttribute('data-coords', 'top:' + topPct + '% left:' + leftPct + '%');
+    });
+
+    document.addEventListener('mouseup', function(){
+      if(!dragging) return;
+      dragging.classList.remove('dragging');
+      dragging.style.cursor = 'grab';
+      dragging = null;
+      updatePanel();
+    });
+
+    // Painel flutuante com CSS atual
+    var panel = document.createElement('div');
+    panel.id = 'edit-panel';
+    panel.style.cssText = 'position:fixed;top:16px;right:16px;width:380px;max-height:80vh;overflow:auto;background:#0D1726;border:1px solid #4ABCEF;border-radius:12px;padding:16px;z-index:99999;font-family:JetBrains Mono,monospace;font-size:11px;color:#B6C2D9;box-shadow:0 16px 48px rgba(0,0,0,.6)';
+    panel.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="color:#4ABCEF;font-size:13px">🎨 EDIT MODE</strong><button id="copy-css" style="background:#4ABCEF;color:#000;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-family:inherit;font-size:11px;font-weight:bold">📋 COPIAR CSS</button></div><div style="font-size:10px;color:#7A8AA8;margin-bottom:8px">Arraste as labels na página. Quando terminar, clique em COPIAR e me mande o resultado.</div><pre id="css-out" style="background:#08111F;padding:12px;border-radius:6px;border:1px solid rgba(74,188,239,.2);font-size:10px;line-height:1.6;color:#4ABCEF;white-space:pre-wrap;word-break:break-all;max-height:50vh;overflow:auto"></pre>';
+    document.body.appendChild(panel);
+
+    function updatePanel(){
+      var css = '';
+      labels.forEach(function(el){
+        var posClass = '';
+        for(var i = 0; i < el.classList.length; i++){
+          if(el.classList[i].indexOf('pos-') === 0){ posClass = el.classList[i]; break; }
+        }
+        if(!posClass) return;
+        var top = el.style.top || 'auto';
+        var left = el.style.left || 'auto';
+        var right = el.style.right || 'auto';
+        var bottom = el.style.bottom || 'auto';
+        var transform = el.style.transform || 'none';
+        css += '.' + posClass + '{';
+        if(top !== 'auto') css += 'top:' + top + ';';
+        if(left !== 'auto') css += 'left:' + left + ';';
+        if(right !== 'auto') css += 'right:' + right + ';';
+        if(bottom !== 'auto') css += 'bottom:' + bottom + ';';
+        if(transform && transform !== 'none') css += 'transform:' + transform + ';';
+        css += '} /* ' + el.textContent.trim() + ' */\n';
+      });
+      document.getElementById('css-out').textContent = css;
+    }
+    updatePanel();
+
+    document.getElementById('copy-css').addEventListener('click', function(){
+      var css = document.getElementById('css-out').textContent;
+      if(navigator.clipboard){
+        navigator.clipboard.writeText(css);
+        this.textContent = '✅ COPIADO';
+        setTimeout(function(){
+          document.getElementById('copy-css').textContent = '📋 COPIAR CSS';
+        }, 2000);
+      }
+    });
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', activateEdit);
+  } else {
+    activateEdit();
+  }
+})();
+</script>
+</body>
+</html>

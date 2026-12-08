@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System — Escola de Gerentes de Hotéis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ============================================
+     DESIGN TOKENS — VARIÁVEIS GLOBAIS
+     ============================================ */
+  :root {
+    /* CORES — Fundos */
+    --bg-deep:        #08111F;  /* Mais escuro - background principal */
+    --bg-base:        #0D1726;  /* Médio - seções alternadas */
+    --bg-surface:     #101828;  /* Superfície de cards */
+    --bg-elevated:    #131F33;  /* Cards elevados / hover */
+    
+    /* CORES — Textos */
+    --text-primary:   #FFFFFF;
+    --text-secondary: #B6C2D9;
+    --text-muted:     #7A8AA8;
+    --text-disabled:  #26334B;
+    
+    /* CORES — Bordas */
+    --border-subtle:  rgba(74, 188, 239, 0.08);
+    --border-default: rgba(74, 188, 239, 0.15);
+    --border-strong:  rgba(74, 188, 239, 0.35);
+    
+    /* CORES — Destaques (Brand) */
+    --accent-cyan:    #4ABCEF;  /* Destaque principal */
+    --accent-blue:    #2D8EFF;  /* Final do gradiente */
+    --accent-soft:    rgba(74, 188, 239, 0.12);
+    
+    /* CORES — Estados */
+    --success:        #34D399;
+    --warning:        #FBBF24;
+    --danger:         #F87171;
+    
+    /* GRADIENTES */
+    --gradient-cta:    linear-gradient(135deg, #4ABCEF 0%, #2D8EFF 100%);
+    --gradient-glow:   radial-gradient(circle at center, rgba(74, 188, 239, 0.25) 0%, transparent 70%);
+    --gradient-text:   linear-gradient(135deg, #4ABCEF 0%, #2D8EFF 100%);
+    --gradient-hero:   radial-gradient(ellipse at top, rgba(74, 188, 239, 0.15) 0%, transparent 60%);
+    
+    /* TIPOGRAFIA */
+    --font-display:   'Bricolage Grotesque', sans-serif;
+    --font-body:      'Plus Jakarta Sans', sans-serif;
+    --font-mono:      'JetBrains Mono', monospace;
+    
+    /* TAMANHOS DE FONTE — Escala modular 1.25 (Major Third) */
+    --fs-xs:    0.75rem;    /* 12px - Microcopy, badges */
+    --fs-sm:    0.875rem;   /* 14px - Labels, captions */
+    --fs-base:  1rem;       /* 16px - Body */
+    --fs-md:    1.125rem;   /* 18px - Body large */
+    --fs-lg:    1.375rem;   /* 22px - H5 / Subtítulos */
+    --fs-xl:    1.75rem;    /* 28px - H4 */
+    --fs-2xl:   2.25rem;    /* 36px - H3 */
+    --fs-3xl:   3rem;       /* 48px - H2 */
+    --fs-4xl:   3.75rem;    /* 60px - H1 */
+    --fs-5xl:   4.75rem;    /* 76px - Display */
+    
+    /* PESO DAS FONTES */
+    --fw-light:   300;
+    --fw-regular: 400;
+    --fw-medium:  500;
+    --fw-semi:    600;
+    --fw-bold:    700;
+    --fw-black:   800;
+    
+    /* LINE-HEIGHTS */
+    --lh-tight:    1.1;
+    --lh-snug:     1.25;
+    --lh-normal:   1.5;
+    --lh-relaxed:  1.65;
+    
+    /* ESPAÇAMENTOS — Escala de 4px */
+    --space-1:   4px;
+    --space-2:   8px;
+    --space-3:   12px;
+    --space-4:   16px;
+    --space-5:   24px;
+    --space-6:   32px;
+    --space-7:   48px;
+    --space-8:   64px;
+    --space-9:   96px;
+    --space-10:  128px;
+    
+    /* BORDER RADIUS */
+    --radius-xs:    4px;    /* Inputs pequenos */
+    --radius-sm:    8px;    /* Badges, tags */
+    --radius-md:    12px;   /* Botões, inputs */
+    --radius-lg:    16px;   /* Cards padrão */
+    --radius-xl:    24px;   /* Cards de destaque */
+    --radius-2xl:   32px;   /* Hero containers */
+    --radius-full:  9999px; /* Pills, avatars */
+    
+    /* SOMBRAS */
+    --shadow-sm:    0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md:    0 8px 24px rgba(0, 0, 0, 0.3);
+    --shadow-lg:    0 16px 48px rgba(0, 0, 0, 0.45);
+    --shadow-xl:    0 24px 64px rgba(0, 0, 0, 0.55);
+    
+    /* GLOWS — Específicos para esta marca */
+    --glow-cyan-sm: 0 0 20px rgba(74, 188, 239, 0.25);
+    --glow-cyan-md: 0 0 40px rgba(74, 188, 239, 0.35);
+    --glow-cyan-lg: 0 0 60px rgba(74, 188, 239, 0.45);
+    --glow-cta:     0 8px 32px rgba(45, 142, 255, 0.4), 0 0 24px rgba(74, 188, 239, 0.25);
+    
+    /* TRANSIÇÕES */
+    --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-snap:   cubic-bezier(0.65, 0, 0.35, 1);
+    --duration:    280ms;
+    
+    /* LAYOUT */
+    --container:   1200px;
+    --container-narrow: 880px;
+  }
+
+  /* ============================================
+     RESET & BASE
+     ============================================ */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    line-height: var(--lh-normal);
+    color: var(--text-primary);
+    background: var(--bg-deep);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  
+  /* Atmospheric background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(74, 188, 239, 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(45, 142, 255, 0.05), transparent);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  /* Noise texture overlay for premium feel */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.29 0 0 0 0 0.74 0 0 0 0 0.94 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: overlay;
+  }
+  
+  main { position: relative; z-index: 2; }
+  
+  /* ============================================
+     TIPOGRAFIA - Hierarquia base
+     ============================================ */
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    font-weight: var(--fw-semi);
+    line-height: var(--lh-tight);
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  
+  h1 { font-size: var(--fs-4xl); letter-spacing: -0.035em; font-weight: var(--fw-bold); }
+  h2 { font-size: var(--fs-3xl); letter-spacing: -0.03em; }
+  h3 { font-size: var(--fs-2xl); }
+  h4 { font-size: var(--fs-xl); }
+  h5 { font-size: var(--fs-lg); }
+  
+  p { color: var(--text-secondary); line-height: var(--lh-relaxed); }
+  
+  /* ============================================
+     LAYOUT
+     ============================================ */
+  .container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--space-5);
+  }
+  
+  section {
+    padding: var(--space-9) 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+  
+  .section-head {
+    margin-bottom: var(--space-7);
+  }
+  
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent-cyan);
+    padding: var(--space-2) var(--space-3);
+    background: var(--accent-soft);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-4);
+  }
+  
+  .section-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent-cyan);
+  }
+  
+  .section-description {
+    max-width: 640px;
+    color: var(--text-muted);
+    font-size: var(--fs-md);
+    margin-top: var(--space-3);
+  }
+  
+  /* ============================================
+     HERO (introdução do design system)
+     ============================================ */
+  .hero {
+    padding: var(--space-10) 0 var(--space-9);
+    text-align: center;
+    position: relative;
+    border: none;
+  }
+  
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-hero);
+    pointer-events: none;
+  }
+  
+  .hero-content { position: relative; }
+  
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, var(--fs-5xl));
+    margin-bottom: var(--space-4);
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .hero h1 .gradient {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  
+  .hero-sub {
+    font-size: var(--fs-md);
+    color: var(--text-secondary);
+    max-width: 620px;
+    margin: 0 auto var(--space-6);
+  }
+  
+  .hero-meta {
+    display: flex;
+    gap: var(--space-5);
+    justify-content: center;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+  }
+  
+  .hero-meta span { display: flex; align-items: center; gap: var(--space-2); }
+  .hero-meta span::before {
+    content: '';
+    width: 4px; height: 4px;
+    background: var(--accent-cyan);
+    border-radius: 50%;
+  }
+  
+  /* ============================================
+     CORES - Swatches
+     ============================================ */
+  .color-group {
+    margin-bottom: var(--space-7);
+  }
+  
+  .color-group h4 {
+    color: var(--text-secondary);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: var(--space-4);
+    font-family: var(--font-mono);
+  }
+  
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-4);
+  }
+  
+  .swatch {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--duration) var(--ease-out);
+  }
+  
+  .swatch:hover {
+    border-color: var(--border-default);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .swatch-color {
+    height: 110px;
+    position: relative;
+  }
+  
+  .swatch-color.with-border {
+    border: 1px solid var(--border-default);
+  }
+  
+  .swatch-info {
+    padding: var(--space-4);
+  }
+  
+  .swatch-name {
+    font-weight: var(--fw-semi);
+    font-size: var(--fs-sm);
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+  }
+  
+  .swatch-hex {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--accent-cyan);
+    margin-bottom: var(--space-2);
+  }
+  
+  .swatch-use {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  
+  /* Gradient showcase */
+  .gradient-showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+  
+  .gradient-card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-default);
+  }
+  
+  .gradient-card-preview {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-md);
+    font-family: var(--font-display);
+  }
+  
+  .gradient-card-info {
+    padding: var(--space-4);
+    background: var(--bg-surface);
+  }
+  
+  /* ============================================
+     TIPOGRAFIA - Showcase
+     ============================================ */
+  .type-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  
+  .type-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: var(--space-5);
+    align-items: baseline;
+    padding: var(--space-5) 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  
+  .type-meta {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  
+  .type-meta strong {
+    color: var(--accent-cyan);
+    display: block;
+    font-size: var(--fs-sm);
+    margin-bottom: var(--space-1);
+    font-family: var(--font-mono);
+  }
+  
+  .type-sample-h1 { font-family: var(--font-display); font-size: var(--fs-4xl); font-weight: var(--fw-bold); letter-spacing: -0.035em; line-height: 1.1; }
+  .type-sample-h2 { font-family: var(--font-display); font-size: var(--fs-3xl); font-weight: var(--fw-semi); letter-spacing: -0.03em; line-height: 1.15; }
+  .type-sample-h3 { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: var(--fw-semi); letter-spacing: -0.02em; }
+  .type-sample-h4 { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: var(--fw-semi); }
+  .type-sample-h5 { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: var(--fw-medium); }
+  .type-sample-body-lg { font-size: var(--fs-md); line-height: 1.65; color: var(--text-secondary); }
+  .type-sample-body { font-size: var(--fs-base); line-height: 1.6; color: var(--text-secondary); }
+  .type-sample-small { font-size: var(--fs-sm); color: var(--text-muted); }
+  .type-sample-mono { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 0.15em; }
+  
+  /* ============================================
+     BOTÕES
+     ============================================ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    font-family: var(--font-body);
+    font-weight: var(--fw-semi);
+    font-size: var(--fs-base);
+    line-height: 1;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--duration) var(--ease-out);
+    text-decoration: none;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: -0.01em;
+  }
+  
+  /* Tamanhos */
+  .btn-sm { padding: var(--space-3) var(--space-4); font-size: var(--fs-sm); }
+  .btn-md { padding: var(--space-4) var(--space-5); }
+  .btn-lg { padding: var(--space-5) var(--space-6); font-size: var(--fs-md); }
+  .btn-xl { padding: var(--space-5) var(--space-7); font-size: var(--fs-md); font-weight: var(--fw-bold); }
+  
+  /* PRIMARY - CTA principal (gradiente) */
+  .btn-primary {
+    background: var(--gradient-cta);
+    color: white;
+    box-shadow: var(--glow-cta);
+  }
+  
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity var(--duration) var(--ease-out);
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(45, 142, 255, 0.55), 0 0 32px rgba(74, 188, 239, 0.4);
+  }
+  
+  .btn-primary:hover::after { opacity: 1; }
+  
+  .btn-primary:active { transform: translateY(0); }
+  
+  /* SECONDARY - Ações secundárias */
+  .btn-secondary {
+    background: transparent;
+    color: var(--accent-cyan);
+    border: 1px solid var(--border-strong);
+  }
+  
+  .btn-secondary:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent-cyan);
+    box-shadow: var(--glow-cyan-sm);
+  }
+  
+  /* GHOST - Mínimo */
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+  }
+  
+  .btn-ghost:hover {
+    color: var(--accent-cyan);
+    background: var(--accent-soft);
+  }
+  
+  /* Arrow icon */
+  .btn .arrow { transition: transform var(--duration) var(--ease-out); }
+  .btn:hover .arrow { transform: translateX(4px); }
+  
+  /* Button showcase grid */
+  .btn-row {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: var(--space-5);
+  }
+  
+  .btn-row-label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    width: 100%;
+    margin-bottom: var(--space-2);
+  }
+  
+  /* ============================================
+     INPUTS
+     ============================================ */
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+  }
+  
+  .input-label {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    color: var(--text-secondary);
+  }
+  
+  .input-label .required { color: var(--accent-cyan); }
+  
+  .input {
+    width: 100%;
+    padding: var(--space-4) var(--space-4);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    transition: all var(--duration) var(--ease-out);
+  }
+  
+  .input::placeholder {
+    color: var(--text-muted);
+  }
+  
+  .input:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-elevated);
+  }
+  
+  .input:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+    background: var(--bg-elevated);
+    box-shadow: 0 0 0 4px rgba(74, 188, 239, 0.12);
+  }
+  
+  .input-helper {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+  }
+  
+  .input-error { border-color: var(--danger); }
+  .input-success { border-color: var(--success); }
+  
+  textarea.input { min-height: 120px; resize: vertical; font-family: var(--font-body); }
+  
+  /* Select customizado */
+  select.input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%234ABCEF' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 48px;
+  }
+  
+  /* Form showcase layout */
+  .form-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-7);
+  }
+  
+  .form-preview {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+  }
+  
+  .form-preview h4 {
+    margin-bottom: var(--space-2);
+  }
+  
+  .form-preview-sub {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    margin-bottom: var(--space-5);
+  }
+  
+  /* ============================================
+     CARDS
+     ============================================ */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-5);
+  }
+  
+  /* CARD BASE */
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    transition: all var(--duration) var(--ease-out);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .card:hover {
+    border-color: var(--border-default);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg), var(--glow-cyan-sm);
+  }
+  
+  /* Card de feature/benefício (estilo Img 7) */
+  .card-feature .card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background: var(--accent-soft);
+    border: 1px solid var(--border-default);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-4);
+    color: var(--accent-cyan);
+  }
+  
+  .card-feature h4 {
+    margin-bottom: var(--space-3);
+    font-size: var(--fs-lg);
+  }
+  
+  .card-feature p {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  
+  /* Card de destaque (com glow lateral) */
+  .card-highlight {
+    border-color: var(--border-strong);
+    background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+    position: relative;
+  }
+  
+  .card-highlight::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gradient-cta);
+    box-shadow: 0 0 16px var(--accent-cyan);
+  }
+  
+  .card-badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    background: var(--gradient-cta);
+    color: white;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-4);
+  }
+  
+  /* Card de depoimento */
+  .card-testimonial { 
+    display: flex; 
+    flex-direction: column; 
+    gap: var(--space-4); 
+  }
+  
+  .card-testimonial-stars {
+    color: var(--accent-cyan);
+    font-size: var(--fs-lg);
+    letter-spacing: 0.1em;
+  }
+  
+  .card-testimonial-quote {
+    font-size: var(--fs-md);
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-style: italic;
+  }
+  
+  .card-testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-subtle);
+  }
+  
+  .card-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--gradient-cta);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-sm);
+    flex-shrink: 0;
+  }
+  
+  .card-testimonial-author-name {
+    font-weight: var(--fw-semi);
+    font-size: var(--fs-sm);
+    color: var(--text-primary);
+  }
+  
+  .card-testimonial-author-role {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+  }
+  
+  /* Card de módulo (estilo Img 6) */
+  .card-module {
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+  
+  .card-module-image {
+    height: 200px;
+    background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: var(--space-4);
+    overflow: hidden;
+  }
+  
+  .card-module-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, var(--accent-soft), transparent 60%);
+  }
+  
+  .card-module-number {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    position: relative;
+  }
+  
+  .card-module-body { padding: var(--space-5); }
+  
+  .card-module h5 {
+    margin-bottom: var(--space-2);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .card-module p {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+  }
+  
+  /* Card de PREÇO (oferta principal) */
+  .card-pricing {
+    background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-7);
+    position: relative;
+    overflow: visible;
+  }
+  
+  .card-pricing::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: var(--radius-2xl);
+    padding: 1px;
+    background: var(--gradient-cta);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  
+  .pricing-name {
+    color: var(--accent-cyan);
+    font-size: var(--fs-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: var(--fw-semi);
+    margin-bottom: var(--space-3);
+  }
+  
+  .pricing-headline {
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    margin-bottom: var(--space-5);
+    line-height: 1.3;
+  }
+  
+  .pricing-old {
+    color: var(--text-muted);
+    text-decoration: line-through;
+    font-size: var(--fs-md);
+    margin-bottom: var(--space-2);
+  }
+  
+  .pricing-installment {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    margin-bottom: var(--space-1);
+  }
+  
+  .pricing-amount {
+    font-family: var(--font-display);
+    font-weight: var(--fw-bold);
+    font-size: 3.5rem;
+    line-height: 1;
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: var(--space-2);
+    letter-spacing: -0.03em;
+  }
+  
+  .pricing-cash {
+    font-size: var(--fs-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-6);
+  }
+  
+  .pricing-features {
+    list-style: none;
+    margin-bottom: var(--space-6);
+  }
+  
+  .pricing-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    font-size: var(--fs-sm);
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  
+  .pricing-features li:last-child { border-bottom: none; }
+  
+  .check-icon {
+    flex-shrink: 0;
+    color: var(--accent-cyan);
+    margin-top: 2px;
+  }
+  
+  /* ============================================
+     BADGES e TAGS
+     ============================================ */
+  .badge-row {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semi);
+    border-radius: var(--radius-full);
+    letter-spacing: 0.02em;
+  }
+  
+  .badge-primary {
+    background: var(--accent-soft);
+    color: var(--accent-cyan);
+    border: 1px solid var(--border-default);
+  }
+  
+  .badge-solid {
+    background: var(--gradient-cta);
+    color: white;
+  }
+  
+  .badge-outline {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-default);
+  }
+  
+  .badge-success {
+    background: rgba(52, 211, 153, 0.12);
+    color: var(--success);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+  }
+  
+  .badge-warning {
+    background: rgba(251, 191, 36, 0.12);
+    color: var(--warning);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+  }
+  
+  .badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  
+  /* ============================================
+     RADIUS & SHADOW Showcase
+     ============================================ */
+  .tokens-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: var(--space-4);
+  }
+  
+  .token-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    padding: var(--space-5);
+    text-align: center;
+    transition: all var(--duration) var(--ease-out);
+  }
+  
+  .token-box:hover { border-color: var(--accent-cyan); }
+  
+  .token-preview {
+    height: 80px;
+    background: var(--gradient-cta);
+    margin-bottom: var(--space-3);
+  }
+  
+  .token-name {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--accent-cyan);
+    margin-bottom: var(--space-1);
+  }
+  
+  .token-value {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+  
+  /* Sombras */
+  .shadow-box {
+    background: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+  }
+  .shadow-sm { box-shadow: var(--shadow-sm); }
+  .shadow-md { box-shadow: var(--shadow-md); }
+  .shadow-lg { box-shadow: var(--shadow-lg); }
+  .shadow-xl { box-shadow: var(--shadow-xl); }
+  .shadow-glow-sm { box-shadow: var(--glow-cyan-sm); border: 1px solid var(--border-default); }
+  .shadow-glow-md { box-shadow: var(--glow-cyan-md); border: 1px solid var(--border-default); }
+  .shadow-glow-cta { box-shadow: var(--glow-cta); border: 1px solid var(--border-default); }
+  
+  /* ============================================
+     SECTION EXAMPLES - Hero, stats, etc
+     ============================================ */
+  .example-block {
+    background: var(--bg-base);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-xl);
+    padding: var(--space-7);
+    margin-bottom: var(--space-5);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .example-label {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: var(--space-1) var(--space-2);
+    background: var(--bg-surface);
+    border-radius: var(--radius-sm);
+  }
+  
+  /* Stats row exemplo */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-5);
+    padding: var(--space-5) 0;
+  }
+  
+  .stat-item { text-align: center; }
+  
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xl);
+    font-weight: var(--fw-bold);
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    margin-bottom: var(--space-2);
+  }
+  
+  .stat-label {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  
+  /* Hero exemplo aplicado */
+  .hero-example {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-7);
+    align-items: center;
+  }
+  
+  .hero-example-content h2 {
+    font-size: clamp(1.75rem, 4vw, var(--fs-3xl));
+    margin-bottom: var(--space-4);
+    line-height: 1.1;
+  }
+  
+  .hero-example-content h2 .accent {
+    color: var(--accent-cyan);
+  }
+  
+  .hero-example-content p {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-5);
+    font-size: var(--fs-md);
+  }
+  
+  .hero-example-actions {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+  
+  .hero-example-visual {
+    position: relative;
+    aspect-ratio: 1;
+    background: var(--bg-elevated);
+    border-radius: var(--radius-2xl);
+    border: 1px solid var(--border-default);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .hero-example-visual::before {
+    content: '';
+    position: absolute;
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid var(--accent-cyan);
+    box-shadow: 
+      0 0 60px var(--accent-cyan),
+      inset 0 0 60px var(--accent-soft);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; }
+  }
+  
+  .hero-example-visual-logo {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.05em;
+    text-align: center;
+  }
+  
+  /* Trust bar */
+  .trust-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border-subtle);
+  }
+  
+  .avatar-group { display: flex; }
+  .avatar-group .card-avatar {
+    width: 36px; height: 36px;
+    font-size: var(--fs-xs);
+    border: 2px solid var(--bg-base);
+    margin-left: -10px;
+  }
+  .avatar-group .card-avatar:first-child { margin-left: 0; }
+  
+  .trust-text {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+  }
+  
+  .trust-text strong { color: var(--text-primary); }
+  
+  /* ============================================
+     FOOTER do design system
+     ============================================ */
+  .ds-footer {
+    text-align: center;
+    padding: var(--space-8) var(--space-5);
+    border-top: 1px solid var(--border-default);
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+  }
+  
+  .ds-footer-logo {
+    font-family: var(--font-display);
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-lg);
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: var(--space-2);
+  }
+  
+  /* ============================================
+     RESPONSIVO
+     ============================================ */
+  @media (max-width: 900px) {
+    .type-item { grid-template-columns: 1fr; gap: var(--space-2); }
+    .form-showcase { grid-template-columns: 1fr; }
+    .hero-example { grid-template-columns: 1fr; }
+    section { padding: var(--space-7) 0; }
+  }
+  
+  @media (max-width: 600px) {
+    :root { --fs-4xl: 2.5rem; --fs-3xl: 2rem; --fs-2xl: 1.625rem; }
+    .container { padding: 0 var(--space-4); }
+  }
+  
+  /* Anchor links / sticky nav */
+  .ds-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(8, 17, 31, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-default);
+    padding: var(--space-3) 0;
+  }
+  
+  .ds-nav-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--space-5);
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    overflow-x: auto;
+  }
+  
+  .ds-nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: var(--fs-xs);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    transition: all var(--duration) var(--ease-out);
+    white-space: nowrap;
+  }
+  
+  .ds-nav a:hover {
+    color: var(--accent-cyan);
+    background: var(--accent-soft);
+  }
+</style>
+</head>
+<body>
+
+<!-- ==============================================
+     STICKY NAV
+     ============================================== -->
+<nav class="ds-nav">
+  <div class="ds-nav-inner">
+    <a href="#cores">01. Cores</a>
+    <a href="#tipografia">02. Tipografia</a>
+    <a href="#botoes">03. Botões</a>
+    <a href="#inputs">04. Formulários</a>
+    <a href="#cards">05. Cards</a>
+    <a href="#badges">06. Badges</a>
+    <a href="#radius">07. Radius & Sombras</a>
+    <a href="#exemplos">08. Aplicação</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ==============================================
+     HERO
+     ============================================== -->
+<section class="hero">
+  <div class="container hero-content">
+    <span class="section-eyebrow">Design System v1.0</span>
+    <h1>Escola de <span class="gradient">Gerentes de Hotéis</span></h1>
+    <p class="hero-sub">Sistema de design construído para máxima conversão de donos de hotéis. Estética premium, tech-forward e profissional — alinhada com o padrão de exigência da hotelaria executiva.</p>
+    <div class="hero-meta">
+      <span>Dark Theme Premium</span>
+      <span>Focus: B2B Hotelaria</span>
+      <span>WCAG AA Compliant</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     01. CORES
+     ============================================== -->
+<section id="cores">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">01 — Cores</span>
+      <h2>Paleta cromática</h2>
+      <p class="section-description">Construída em camadas profundas de azul-marinho com destaques cyan-elétricos. A escolha transmite sofisticação, profissionalismo e tecnologia — atributos esperados por gestores hoteleiros.</p>
+    </div>
+
+    <!-- FUNDOS -->
+    <div class="color-group">
+      <h4>Fundos / Backgrounds</h4>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-color with-border" style="background:#08111F"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Deep Background</div>
+            <div class="swatch-hex">#08111F</div>
+            <div class="swatch-use">Background principal da página. Camada mais profunda.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color with-border" style="background:#0D1726"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Base Background</div>
+            <div class="swatch-hex">#0D1726</div>
+            <div class="swatch-use">Seções alternadas e bloco de exemplo.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color with-border" style="background:#101828"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Surface</div>
+            <div class="swatch-hex">#101828</div>
+            <div class="swatch-use">Cards, inputs e elementos elevados.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color with-border" style="background:#131F33"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Elevated</div>
+            <div class="swatch-hex">#131F33</div>
+            <div class="swatch-use">Estado hover de cards e elementos de destaque.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEXTOS -->
+    <div class="color-group">
+      <h4>Texto / Typography</h4>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#FFFFFF"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Text Primary</div>
+            <div class="swatch-hex">#FFFFFF</div>
+            <div class="swatch-use">Headlines e textos de alto contraste.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#B6C2D9"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Text Secondary</div>
+            <div class="swatch-hex">#B6C2D9</div>
+            <div class="swatch-use">Parágrafos e descrições.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#7A8AA8"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Text Muted</div>
+            <div class="swatch-hex">#7A8AA8</div>
+            <div class="swatch-use">Textos auxiliares, captions e placeholders.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#26334B"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Text Disabled</div>
+            <div class="swatch-hex">#26334B</div>
+            <div class="swatch-use">Texto desabilitado e elementos inativos.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESTAQUES -->
+    <div class="color-group">
+      <h4>Destaques / Brand</h4>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#4ABCEF; box-shadow: 0 0 30px rgba(74,188,239,0.5);"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Accent Cyan ⭐</div>
+            <div class="swatch-hex">#4ABCEF</div>
+            <div class="swatch-use">Cor principal de destaque. Ícones, links e bordas.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#2D8EFF"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Accent Blue</div>
+            <div class="swatch-hex">#2D8EFF</div>
+            <div class="swatch-use">Final do gradiente CTA. Estados ativos.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:rgba(74,188,239,0.12); border:1px solid rgba(74,188,239,0.3);"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Accent Soft</div>
+            <div class="swatch-hex">rgba(74,188,239,.12)</div>
+            <div class="swatch-use">Fundos sutis de badges, hover e estados.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRADIENTES -->
+    <div class="color-group">
+      <h4>Gradientes</h4>
+      <div class="gradient-showcase">
+        <div class="gradient-card">
+          <div class="gradient-card-preview" style="background: linear-gradient(135deg, #4ABCEF 0%, #2D8EFF 100%);">CTA Principal</div>
+          <div class="gradient-card-info">
+            <div class="swatch-name">Gradient CTA</div>
+            <div class="swatch-hex" style="word-break:break-all">linear-gradient(135deg, #4ABCEF → #2D8EFF)</div>
+            <div class="swatch-use" style="margin-top:var(--space-2)">Botões primários, cards de oferta e elementos de conversão.</div>
+          </div>
+        </div>
+        <div class="gradient-card">
+          <div class="gradient-card-preview" style="background: radial-gradient(circle at center, rgba(74,188,239,0.5) 0%, rgba(8,17,31,1) 70%);">Glow Halo</div>
+          <div class="gradient-card-info">
+            <div class="swatch-name">Glow Halo</div>
+            <div class="swatch-hex" style="word-break:break-all">radial-gradient(circle, #4ABCEF40, transparent)</div>
+            <div class="swatch-use" style="margin-top:var(--space-2)">Atmosfera por trás de elementos hero e destaques visuais.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     02. TIPOGRAFIA
+     ============================================== -->
+<section id="tipografia">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">02 — Tipografia</span>
+      <h2>Sistema tipográfico</h2>
+      <p class="section-description">Pareamento de <strong style="color:var(--text-primary)">Bricolage Grotesque</strong> (display, com caráter editorial-moderno) e <strong style="color:var(--text-primary)">Plus Jakarta Sans</strong> (body, clean e altamente legível). Combinação premium, sem cara genérica de "AI default".</p>
+    </div>
+
+    <div class="type-showcase">
+      <div class="type-item">
+        <div class="type-meta">
+          <strong>Display / H1</strong>
+          Bricolage Grotesque<br>76px · Bold 700<br>tracking -3.5%
+        </div>
+        <div class="type-sample-h1">Gerencie hotéis<br>com excelência.</div>
+      </div>
+      <div class="type-item">
+        <div class="type-meta">
+          <strong>H1</strong>
+          Bricolage Grotesque<br>60px · Bold 700<br>tracking -3.5%
+        </div>
+        <div class="type-sample-h1" style="font-size:var(--fs-4xl)">A jornada do gestor de hotéis.</div>
+      </div>
+      <div class="type-item">
+        <div class="type-meta">
+          <strong>H2</strong>
+          Bricolage Grotesque<br>48px · SemiBold 600<br>tracking -3%
+        </div>
+        <div class="type-sample-h2">Aprenda com quem opera.</div>
+      </div>
+      <div class="type-item">
+        <div class="type-meta">
+          <strong>H3</strong>
+          Bricolage Grotesque<br>36px · SemiBold 600<br>tracking -2%
+        </div>
+        <div class="type-sample-h3">O método completo</div>
+      </div>
+      <div class="type-item">
+        <div class="type-meta">
+          <strong>H4</strong>
+          Bricolage Grotesque<br>28px · SemiBold 600
+        </div>
+        <div class="type-sample-h4">Módulo 03 · Gestão financeira</div>
+      </div>
+      <div class="type-item">
+        <div class="type-meta">
+          <strong>H5</strong>
+          Bricolage Grotesque<br>22px · Medium 500
+        </div>
+        <div class="type-sample-h5">Reduza custos operacionais em 30%</div>
+      </div>
+      <div class="type-item">
+        <div class="type-meta">
+          <strong>Body Large</strong>
+          Plus Jakarta Sans<br>18px · Regular 400<br>line-height 1.65
+        </div>
+        <div class="type-sample-body-lg">Você vai aprender exatamente como estruturar uma operação hoteleira lucrativa, com KPIs claros, equipe alinhada e hóspedes satisfeitos — mesmo que nunca tenha gerido um hotel antes.</div>
+      </div>
+      <div class="type-item">
+        <div class="type-meta">
+          <strong>Body</strong>
+          Plus Jakarta Sans<br>16px · Regular 400<br>line-height 1.6
+        </div>
+        <div class="type-sample-body">Texto padrão para descrições, depoimentos e conteúdo geral. Otimizado para leitura fluida em qualquer dispositivo, mantendo a hierarquia clara.</div>
+      </div>
+      <div class="type-item">
+        <div class="type-meta">
+          <strong>Small / Caption</strong>
+          Plus Jakarta Sans<br>14px · Regular 400
+        </div>
+        <div class="type-sample-small">Pagamento 100% seguro · Acesso imediato após confirmação</div>
+      </div>
+      <div class="type-item">
+        <div class="type-meta">
+          <strong>Mono / Eyebrow</strong>
+          JetBrains Mono<br>12px · Medium 500<br>uppercase, tracking 15%
+        </div>
+        <div class="type-sample-mono">→ Próxima turma · Vagas limitadas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     03. BOTÕES
+     ============================================== -->
+<section id="botoes">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">03 — Componentes</span>
+      <h2>Botões</h2>
+      <p class="section-description">Hierarquia clara: primário (gradiente CTA com glow), secundário (outline cyan) e ghost (texto). O CTA principal carrega o gradiente da marca para máxima atração visual.</p>
+    </div>
+
+    <!-- TAMANHOS -->
+    <div class="btn-row-label">Tamanhos</div>
+    <div class="btn-row">
+      <button class="btn btn-primary btn-sm">Quero saber mais</button>
+      <button class="btn btn-primary btn-md">Quero saber mais</button>
+      <button class="btn btn-primary btn-lg">Quero saber mais</button>
+      <button class="btn btn-primary btn-xl">QUERO ME INSCREVER AGORA <span class="arrow">→</span></button>
+    </div>
+
+    <!-- VARIAÇÕES -->
+    <div class="btn-row-label">Variações</div>
+    <div class="btn-row">
+      <button class="btn btn-primary btn-md">Primary (CTA)</button>
+      <button class="btn btn-secondary btn-md">Secondary</button>
+      <button class="btn btn-ghost btn-md">Ghost</button>
+    </div>
+
+    <!-- ESTADOS / CTAs DE CONVERSÃO -->
+    <div class="btn-row-label">CTAs de conversão (exemplos prontos)</div>
+    <div class="btn-row">
+      <button class="btn btn-primary btn-lg">QUERO ENTRAR PARA A ESCOLA AGORA <span class="arrow">→</span></button>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary btn-lg">GARANTIR MINHA VAGA COM DESCONTO <span class="arrow">→</span></button>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary btn-lg">SIM! QUERO TRANSFORMAR MEU HOTEL <span class="arrow">→</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     04. INPUTS
+     ============================================== -->
+<section id="inputs">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">04 — Componentes</span>
+      <h2>Formulários e inputs</h2>
+      <p class="section-description">Inputs com foco em conversão: bordas sutis, glow no estado focus e microcopy clara. Otimizados para captura de leads e checkout.</p>
+    </div>
+
+    <div class="form-showcase">
+      <!-- Coluna esquerda: variações -->
+      <div>
+        <div class="input-group">
+          <label class="input-label">E-mail profissional <span class="required">*</span></label>
+          <input type="email" class="input" placeholder="seu@hotel.com.br">
+          <span class="input-helper">Use o e-mail que você mais acessa.</span>
+        </div>
+        
+        <div class="input-group">
+          <label class="input-label">Nome do hotel</label>
+          <input type="text" class="input" placeholder="Ex: Hotel Costa Verde" value="Hotel Premier Resort">
+        </div>
+        
+        <div class="input-group">
+          <label class="input-label">Cargo</label>
+          <select class="input">
+            <option>Dono / Proprietário</option>
+            <option>Gerente Geral</option>
+            <option>Diretor de Operações</option>
+          </select>
+        </div>
+        
+        <div class="input-group">
+          <label class="input-label">Conte sobre o seu hotel</label>
+          <textarea class="input" placeholder="Quantos quartos, localização, principais desafios..."></textarea>
+        </div>
+        
+        <div class="input-group">
+          <label class="input-label">Estado (com erro)</label>
+          <input type="text" class="input input-error" placeholder="Campo obrigatório" value="">
+          <span class="input-helper" style="color:var(--danger)">Por favor, preencha este campo.</span>
+        </div>
+      </div>
+
+      <!-- Coluna direita: exemplo de formulário de captura -->
+      <div class="form-preview">
+        <span class="badge badge-primary" style="margin-bottom:var(--space-4)">Inscrições abertas</span>
+        <h4>Garanta sua vaga na próxima turma</h4>
+        <p class="form-preview-sub">Preencha os dados abaixo e nossa equipe entrará em contato em até 24h.</p>
+        
+        <div class="input-group">
+          <label class="input-label">Nome completo</label>
+          <input type="text" class="input" placeholder="Digite seu nome">
+        </div>
+        <div class="input-group">
+          <label class="input-label">WhatsApp</label>
+          <input type="tel" class="input" placeholder="(11) 99999-9999">
+        </div>
+        <div class="input-group">
+          <label class="input-label">E-mail</label>
+          <input type="email" class="input" placeholder="seu@email.com">
+        </div>
+        
+        <button class="btn btn-primary btn-lg" style="width:100%; margin-top:var(--space-3)">QUERO MINHA VAGA <span class="arrow">→</span></button>
+        
+        <p style="font-size:var(--fs-xs); color:var(--text-muted); text-align:center; margin-top:var(--space-3); display:flex; align-items:center; justify-content:center; gap:var(--space-2)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Seus dados estão 100% seguros e protegidos
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     05. CARDS
+     ============================================== -->
+<section id="cards">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">05 — Componentes</span>
+      <h2>Cards e blocos</h2>
+      <p class="section-description">Coleção de cards para diferentes contextos: features, depoimentos, módulos do curso e pricing. Todos com microinterações (hover lift + glow) e foco em conversão.</p>
+    </div>
+
+    <!-- CARDS DE FEATURE -->
+    <h4 style="margin-bottom:var(--space-5); color:var(--text-secondary);">Cards de Diferenciais</h4>
+    <div class="cards-grid">
+      <div class="card card-feature">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h4>Foco na prática</h4>
+        <p>Aprenda a aplicar habilidades em situações reais, elevando sua confiança e eficiência na gestão hoteleira.</p>
+      </div>
+      
+      <div class="card card-feature">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <h4>Mentoria ao vivo</h4>
+        <p>Encontros mensais com gestores de redes premium para tirar dúvidas e acelerar resultados no seu hotel.</p>
+      </div>
+      
+      <div class="card card-feature">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <h4>Cases reais</h4>
+        <p>Estudos completos de hotéis que escalaram operação, RevPAR e ocupação aplicando nosso método.</p>
+      </div>
+      
+      <div class="card card-highlight card-feature">
+        <span class="card-badge">Exclusivo</span>
+        <h4>Comunidade de gestores</h4>
+        <p>Acesso vitalício à rede de proprietários e gerentes de hotéis Brasil afora. Networking que abre portas.</p>
+      </div>
+    </div>
+
+    <!-- CARDS DE DEPOIMENTO -->
+    <h4 style="margin:var(--space-7) 0 var(--space-5); color:var(--text-secondary);">Cards de Depoimento</h4>
+    <div class="cards-grid">
+      <div class="card card-testimonial">
+        <div class="card-testimonial-stars">★★★★★</div>
+        <p class="card-testimonial-quote">"Em 4 meses, reduzi 22% do custo operacional do meu hotel sem perder qualidade de serviço. O método é prático e direto ao ponto."</p>
+        <div class="card-testimonial-author">
+          <div class="card-avatar">RC</div>
+          <div>
+            <div class="card-testimonial-author-name">Ricardo Campos</div>
+            <div class="card-testimonial-author-role">Proprietário · Pousada Mar Azul, Búzios</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card card-testimonial">
+        <div class="card-testimonial-stars">★★★★★</div>
+        <p class="card-testimonial-quote">"Aumentei o RevPAR em 38% no primeiro semestre. A estrutura de gestão que aprendi mudou completamente como olho para o negócio."</p>
+        <div class="card-testimonial-author">
+          <div class="card-avatar">MS</div>
+          <div>
+            <div class="card-testimonial-author-name">Maria Stefanini</div>
+            <div class="card-testimonial-author-role">Diretora · Hotel Boutique Curitiba</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card card-testimonial">
+        <div class="card-testimonial-stars">★★★★★</div>
+        <p class="card-testimonial-quote">"Finalmente tenho um time gerencial que entende KPIs. Saí do hotel 80% do tempo e a operação roda sozinha. Vale cada centavo."</p>
+        <div class="card-testimonial-author">
+          <div class="card-avatar">JF</div>
+          <div>
+            <div class="card-testimonial-author-name">João Ferreira</div>
+            <div class="card-testimonial-author-role">CEO · Rede Atlântico Hotéis</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARDS DE MÓDULO -->
+    <h4 style="margin:var(--space-7) 0 var(--space-5); color:var(--text-secondary);">Cards de Módulo do Curso</h4>
+    <div class="cards-grid">
+      <div class="card card-module">
+        <div class="card-module-image">
+          <span class="card-module-number">→ Módulo 01</span>
+        </div>
+        <div class="card-module-body">
+          <h5>Operação</h5>
+          <p>Padronize processos, defina SOPs e elimine ruídos entre departamentos.</p>
+        </div>
+      </div>
+      
+      <div class="card card-module">
+        <div class="card-module-image">
+          <span class="card-module-number">→ Módulo 02</span>
+        </div>
+        <div class="card-module-body">
+          <h5>Finanças</h5>
+          <p>Gestão de KPIs hoteleiros: RevPAR, ADR, GOPPAR e DRE por departamento.</p>
+        </div>
+      </div>
+      
+      <div class="card card-module">
+        <div class="card-module-image">
+          <span class="card-module-number">→ Módulo 03</span>
+        </div>
+        <div class="card-module-body">
+          <h5>Pessoas</h5>
+          <p>Recrute, treine e retenha equipes de alta performance no setor de hospitalidade.</p>
+        </div>
+      </div>
+      
+      <div class="card card-module">
+        <div class="card-module-image">
+          <span class="card-module-number">→ Módulo 04</span>
+        </div>
+        <div class="card-module-body">
+          <h5>Receita</h5>
+          <p>Revenue management, precificação dinâmica e parcerias com OTAs.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD DE PRICING -->
+    <h4 style="margin:var(--space-7) 0 var(--space-5); color:var(--text-secondary);">Card de Pricing / Oferta</h4>
+    <div style="max-width:520px; margin: 0 auto;">
+      <div class="card-pricing">
+        <div class="pricing-name">Turma 2026 · Inscrições abertas</div>
+        <div class="pricing-headline">O programa completo para transformar seu hotel em uma operação de classe mundial.</div>
+        
+        <div class="pricing-old">De: R$ 7.997,00</div>
+        <div class="pricing-installment">12x de</div>
+        <div class="pricing-amount">R$ 497<span style="font-size:0.5em">,00</span></div>
+        <div class="pricing-cash">ou R$ 4.997,00 à vista</div>
+        
+        <ul class="pricing-features">
+          <li><svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 12 meses de acesso completo</li>
+          <li><svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 8 módulos · 60+ aulas práticas</li>
+          <li><svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Mentorias mensais ao vivo</li>
+          <li><svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Comunidade exclusiva de gestores</li>
+          <li><svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Certificado reconhecido pelo mercado</li>
+          <li><svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Garantia incondicional de 7 dias</li>
+        </ul>
+        
+        <button class="btn btn-primary btn-xl" style="width:100%">QUERO MINHA VAGA AGORA <span class="arrow">→</span></button>
+        <p style="text-align:center; font-size:var(--fs-xs); color:var(--text-muted); margin-top:var(--space-3);">🔒 Compra 100% segura · Acesso imediato</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     06. BADGES
+     ============================================== -->
+<section id="badges">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">06 — Componentes</span>
+      <h2>Badges & Tags</h2>
+      <p class="section-description">Elementos pequenos para sinalizar status, categorias e gatilhos mentais (escassez, exclusividade, novidade).</p>
+    </div>
+
+    <div class="badge-row">
+      <span class="badge badge-primary">Inscrições abertas</span>
+      <span class="badge badge-solid">Mais vendido</span>
+      <span class="badge badge-outline">Curso completo</span>
+      <span class="badge badge-success">Vaga garantida</span>
+      <span class="badge badge-warning">Últimas vagas</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     07. RADIUS, SHADOWS & SPACING
+     ============================================== -->
+<section id="radius">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">07 — Tokens</span>
+      <h2>Arredondamento, sombras e espaçamento</h2>
+      <p class="section-description">Sistema de tokens para criar consistência visual em todo o produto. Border-radius progressivo (de 4 a 32px), sombras em 4 níveis + glows exclusivos da marca.</p>
+    </div>
+
+    <!-- BORDER RADIUS -->
+    <h4 style="margin-bottom:var(--space-4); color:var(--text-secondary);">Border Radius</h4>
+    <div class="tokens-grid">
+      <div class="token-box" style="border-radius: 0;">
+        <div class="token-preview" style="border-radius: 4px;"></div>
+        <div class="token-name">--radius-xs</div>
+        <div class="token-value">4px</div>
+      </div>
+      <div class="token-box" style="border-radius: 0;">
+        <div class="token-preview" style="border-radius: 8px;"></div>
+        <div class="token-name">--radius-sm</div>
+        <div class="token-value">8px</div>
+      </div>
+      <div class="token-box" style="border-radius: 0;">
+        <div class="token-preview" style="border-radius: 12px;"></div>
+        <div class="token-name">--radius-md</div>
+        <div class="token-value">12px</div>
+      </div>
+      <div class="token-box" style="border-radius: 0;">
+        <div class="token-preview" style="border-radius: 16px;"></div>
+        <div class="token-name">--radius-lg</div>
+        <div class="token-value">16px</div>
+      </div>
+      <div class="token-box" style="border-radius: 0;">
+        <div class="token-preview" style="border-radius: 24px;"></div>
+        <div class="token-name">--radius-xl</div>
+        <div class="token-value">24px</div>
+      </div>
+      <div class="token-box" style="border-radius: 0;">
+        <div class="token-preview" style="border-radius: 32px;"></div>
+        <div class="token-name">--radius-2xl</div>
+        <div class="token-value">32px</div>
+      </div>
+    </div>
+
+    <!-- SOMBRAS -->
+    <h4 style="margin:var(--space-7) 0 var(--space-4); color:var(--text-secondary);">Sombras & Glows</h4>
+    <div class="tokens-grid" style="grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));">
+      <div class="shadow-box shadow-sm">
+        <div class="swatch-name" style="margin-bottom:var(--space-1)">Shadow SM</div>
+        <div class="token-value">0 2px 8px rgba(0,0,0,.2)</div>
+      </div>
+      <div class="shadow-box shadow-md">
+        <div class="swatch-name" style="margin-bottom:var(--space-1)">Shadow MD</div>
+        <div class="token-value">0 8px 24px rgba(0,0,0,.3)</div>
+      </div>
+      <div class="shadow-box shadow-lg">
+        <div class="swatch-name" style="margin-bottom:var(--space-1)">Shadow LG</div>
+        <div class="token-value">0 16px 48px rgba(0,0,0,.45)</div>
+      </div>
+      <div class="shadow-box shadow-xl">
+        <div class="swatch-name" style="margin-bottom:var(--space-1)">Shadow XL</div>
+        <div class="token-value">0 24px 64px rgba(0,0,0,.55)</div>
+      </div>
+      <div class="shadow-box shadow-glow-sm">
+        <div class="swatch-name" style="margin-bottom:var(--space-1)">Glow SM</div>
+        <div class="token-value">0 0 20px cyan/25%</div>
+      </div>
+      <div class="shadow-box shadow-glow-md">
+        <div class="swatch-name" style="margin-bottom:var(--space-1)">Glow MD</div>
+        <div class="token-value">0 0 40px cyan/35%</div>
+      </div>
+      <div class="shadow-box shadow-glow-cta">
+        <div class="swatch-name" style="margin-bottom:var(--space-1)">Glow CTA</div>
+        <div class="token-value">Combinado · botão CTA</div>
+      </div>
+    </div>
+
+    <!-- ESPAÇAMENTOS -->
+    <h4 style="margin:var(--space-7) 0 var(--space-4); color:var(--text-secondary);">Espaçamento (escala 4px)</h4>
+    <div style="background:var(--bg-surface); padding:var(--space-5); border-radius:var(--radius-lg); border:1px solid var(--border-default);">
+      <div style="display:flex; flex-direction:column; gap:var(--space-3); font-family:var(--font-mono); font-size:var(--fs-sm);">
+        <div style="display:flex; align-items:center; gap:var(--space-4);"><span style="color:var(--accent-cyan); width:120px;">--space-1</span><span style="background:var(--accent-cyan); height:8px; width:4px;"></span><span style="color:var(--text-muted)">4px</span></div>
+        <div style="display:flex; align-items:center; gap:var(--space-4);"><span style="color:var(--accent-cyan); width:120px;">--space-2</span><span style="background:var(--accent-cyan); height:8px; width:8px;"></span><span style="color:var(--text-muted)">8px</span></div>
+        <div style="display:flex; align-items:center; gap:var(--space-4);"><span style="color:var(--accent-cyan); width:120px;">--space-3</span><span style="background:var(--accent-cyan); height:8px; width:12px;"></span><span style="color:var(--text-muted)">12px</span></div>
+        <div style="display:flex; align-items:center; gap:var(--space-4);"><span style="color:var(--accent-cyan); width:120px;">--space-4</span><span style="background:var(--accent-cyan); height:8px; width:16px;"></span><span style="color:var(--text-muted)">16px</span></div>
+        <div style="display:flex; align-items:center; gap:var(--space-4);"><span style="color:var(--accent-cyan); width:120px;">--space-5</span><span style="background:var(--accent-cyan); height:8px; width:24px;"></span><span style="color:var(--text-muted)">24px</span></div>
+        <div style="display:flex; align-items:center; gap:var(--space-4);"><span style="color:var(--accent-cyan); width:120px;">--space-6</span><span style="background:var(--accent-cyan); height:8px; width:32px;"></span><span style="color:var(--text-muted)">32px</span></div>
+        <div style="display:flex; align-items:center; gap:var(--space-4);"><span style="color:var(--accent-cyan); width:120px;">--space-7</span><span style="background:var(--accent-cyan); height:8px; width:48px;"></span><span style="color:var(--text-muted)">48px</span></div>
+        <div style="display:flex; align-items:center; gap:var(--space-4);"><span style="color:var(--accent-cyan); width:120px;">--space-8</span><span style="background:var(--accent-cyan); height:8px; width:64px;"></span><span style="color:var(--text-muted)">64px</span></div>
+        <div style="display:flex; align-items:center; gap:var(--space-4);"><span style="color:var(--accent-cyan); width:120px;">--space-9</span><span style="background:var(--accent-cyan); height:8px; width:96px;"></span><span style="color:var(--text-muted)">96px</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     08. APLICAÇÃO - SECTIONS DE EXEMPLO
+     ============================================== -->
+<section id="exemplos">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">08 — Aplicação</span>
+      <h2>Componentes aplicados em seções reais</h2>
+      <p class="section-description">Veja como o design system se comporta em seções típicas de uma landing page de alta conversão.</p>
+    </div>
+
+    <!-- HERO EXEMPLO -->
+    <div class="example-block">
+      <span class="example-label">Hero Section</span>
+      <div class="hero-example">
+        <div class="hero-example-content">
+          <span class="badge badge-primary" style="margin-bottom:var(--space-4)">Turma 2026 · Vagas limitadas</span>
+          <h2>Transforme seu hotel em uma <span class="accent">operação de classe mundial</span> em 12 meses.</h2>
+          <p>O programa definitivo para donos e gerentes que querem profissionalizar a gestão, aumentar o RevPAR e construir uma equipe que opera sozinha.</p>
+          <div class="hero-example-actions">
+            <button class="btn btn-primary btn-lg">QUERO MINHA VAGA <span class="arrow">→</span></button>
+            <button class="btn btn-secondary btn-lg">Ver grade completa</button>
+          </div>
+          <div class="trust-bar">
+            <div class="avatar-group">
+              <div class="card-avatar">RC</div>
+              <div class="card-avatar" style="background:linear-gradient(135deg,#34D399,#4ABCEF)">MS</div>
+              <div class="card-avatar" style="background:linear-gradient(135deg,#2D8EFF,#7c3aed)">JF</div>
+              <div class="card-avatar" style="background:linear-gradient(135deg,#4ABCEF,#a78bfa)">+</div>
+            </div>
+            <div class="trust-text">+ de <strong>1.200 gestores</strong> formados em 24 meses</div>
+          </div>
+        </div>
+        <div class="hero-example-visual">
+          <div class="hero-example-visual-logo">ESCOLA DE<br>GERENTES<br>· HOTÉIS ·</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS EXEMPLO -->
+    <div class="example-block">
+      <span class="example-label">Stats Bar (prova social numérica)</span>
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-number">+1.200</div>
+          <div class="stat-label">gestores formados pela escola</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">38%</div>
+          <div class="stat-label">média de aumento de RevPAR</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">22%</div>
+          <div class="stat-label">redução média de custos operacionais</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">de satisfação dos alunos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA FINAL -->
+    <div class="example-block" style="text-align:center; background:linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-base) 100%); border-color:var(--border-strong);">
+      <span class="example-label">CTA Final</span>
+      <span class="badge badge-warning" style="margin-bottom:var(--space-4)">Últimas 12 vagas · turma começa em 30 dias</span>
+      <h2 style="max-width:720px; margin: 0 auto var(--space-4);">Pronto para profissionalizar a gestão do seu hotel?</h2>
+      <p style="max-width:520px; margin: 0 auto var(--space-6); color:var(--text-secondary);">Garanta sua vaga antes que feche. Após a turma iniciar, as inscrições só reabrem em 6 meses.</p>
+      <button class="btn btn-primary btn-xl">QUERO ENTRAR PARA A ESCOLA AGORA <span class="arrow">→</span></button>
+      <p style="margin-top:var(--space-4); font-size:var(--fs-xs); color:var(--text-muted);">7 dias de garantia incondicional · Pagamento em até 12x · Acesso imediato</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     FOOTER
+     ============================================== -->
+<div class="ds-footer">
+  <div class="ds-footer-logo">Escola de Gerentes de Hotéis</div>
+  <div>Design System v1.0 — Construído para conversão · Otimizado para B2B Hotelaria</div>
+</div>
+
+</main>
+
+</body>
+</html>
