@@ -15,3 +15,14 @@ desktop.ini
 
 # Logs
 *.log
+
+# Segredos (o deploy automático usa "git add -A", então nada disso pode subir)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+credentials*.json
+node_modules/
